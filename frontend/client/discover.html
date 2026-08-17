@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CORE Z — Discover Editors &amp; Showcase Reels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    /* =====================================================
+       CORE Z DISCOVER — INSTAGRAM WEB REELS ARCHITECTURE
+       Based on live reference screenshots from instagram.com/reels/
+       ===================================================== */
+
+    /* 1. Full-bleed black discover stage */
+    .discover-stage {
+      width: 100%;
+      height: 100%;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* 2. Inner flex row: [video] [right dock] — DESKTOP */
+    .reel-stage-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      position: relative;
+    }
+
+    /* 3. Fixed 9:16 Video Container — NEVER responsive */
+    .reel-video-container {
+      position: relative;
+      width: 430px;
+      height: 100%;
+      max-height: 100vh;
+      flex-shrink: 0;
+      background: #000;
+      overflow: hidden;
+    }
+
+    /* 4. Video fill — covers container always */
+    .reel-media-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* 5. Category filter pills — fixed top overlay on video */
+    .reel-category-bar {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 30;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex-wrap: nowrap;
+    }
+    .reel-category-bar::-webkit-scrollbar { display: none; }
+    .reel-category-bar .cat-pill {
+      flex-shrink: 0;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: 'Geist', monospace;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(10px);
+      color: rgba(255,255,255,0.75);
+      cursor: pointer;
+      white-space: nowrap;
+      letter-spacing: 0.3px;
+      transition: all 0.15s ease;
+    }
+    .reel-category-bar .cat-pill.active,
+    .reel-category-bar .cat-pill:hover {
+      background: var(--acid-lime);
+      color: #000;
+      border-color: var(--acid-lime);
+    }
+
+    /* 6. RIGHT ACTION DOCK — sibling of video, visible on desktop */
+    .reel-right-dock {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      padding: 0 16px;
+      flex-shrink: 0;
+    }
+    .reel-action-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: #fff;
+      padding: 0;
+    }
+    .reel-action-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+    .reel-action-btn:hover .reel-action-icon {
+      background: rgba(255,255,255,0.22);
+    }
+    .reel-action-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.85);
+      text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+    }
+
+    /* 7. MOBILE RIGHT ACTIONS — inside video overlay (mobile only) */
+    .reel-right-actions-mobile {
+      position: absolute;
+      right: 10px;
+      bottom: 96px;
+      display: none; /* shown only on mobile via media query */
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      z-index: 20;
+    }
+
+    /* 8. BOTTOM-LEFT AUTHOR OVERLAY — Instagram-exact */
+    .reel-author-overlay {
+      position: absolute;
+      left: 16px;
+      right: 72px;
+      bottom: 24px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .reel-author-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--acid-lime);
+      flex-shrink: 0;
+    }
+    .reel-author-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .reel-author-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .reel-author-name {
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+      font-family: 'Geist', monospace;
+      white-space: nowrap;
+    }
+    .reel-author-badge {
+      font-size: 9px;
+      font-weight: 800;
+      color: #34d399;
+      background: rgba(52,211,153,0.15);
+      border: 1px solid rgba(52,211,153,0.35);
+      padding: 1px 5px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    /* 9. HIRE EDITOR glass pill — inline with author */
+    .reel-hire-pill {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(203,243,0,0.18);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(203,243,0,0.7);
+      color: var(--acid-lime);
+      font-size: 10px;
+      font-weight: 800;
+      font-family: 'Geist', monospace;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      text-shadow: none;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.5);
+      transition: background 0.15s ease;
+      white-space: nowrap;
+    }
+    .reel-hire-pill:hover { background: rgba(203,243,0,0.35); }
+
+    /* 10. DESKTOP prev/next arrows — inside stage, far right */
+    .reel-nav-arrows {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 30;
+    }
+    .reel-nav-arrow {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .reel-nav-arrow:hover { background: rgba(255,255,255,0.25); }
+
+    /* =====================================================
+       MOBILE OVERRIDES (< 768px) — Full Bleed TikTok Mode
+       ===================================================== */
+    @media (max-width: 767px) {
+      /* Kill standard dashboard chrome */
+      .dashboard-main { padding: 0 !important; }
+      .dashboard-topbar { display: none !important; }
+      .dashboard-content { padding: 0 !important; overflow: hidden; height: 100dvh; }
+
+      /* Stage = fixed full screen */
+      .discover-stage {
+        height: 100dvh;
+        position: fixed;
+        inset: 0;
+      }
+      .reel-stage-inner {
+        width: 100dvw;
+        height: 100dvh;
+      }
+
+      /* Full-bleed video */
+      .reel-video-container {
+        width: 100dvw;
+        height: 100dvh;
+        max-height: 100dvh;
+      }
+
+      /* Desktop right dock: hidden on mobile */
+      .reel-right-dock { display: none; }
+
+      /* Mobile right actions: shown as overlay inside video */
+      .reel-right-actions-mobile {
+        display: flex;
+      }
+
+      /* Author overlay: above the pill nav bar (nav is ~76px tall + 12px gap) */
+      .reel-author-overlay {
+        left: 12px;
+        right: 62px;
+        bottom: 96px;
+      }
+
+      /* Hire pill smaller on mobile */
+      .reel-hire-pill {
+        padding: 4px 8px;
+        font-size: 9.5px;
+      }
+
+      /* Desktop nav arrows: hidden */
+      .reel-nav-arrows { display: none; }
+    }
+
+    /* =====================================================
+       DESKTOP OVERRIDES (>= 768px)
+       ===================================================== */
+    @media (min-width: 768px) {
+      .dashboard-content {
+        padding: 0 !important;
+        overflow: hidden;
+      }
+      .discover-stage {
+        height: calc(100vh - 60px);
+      }
+      /* Desktop right dock visible, mobile overlay hidden */
+      .reel-right-actions-mobile { display: none; }
+    }
+  </style>
+
+</head>
+<body>
+  <div id="app">
+    <div class="dashboard-shell">
+
+      <!-- STATIC SIDEBAR (Desktop only) -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <a class="sidebar-logo d-flex items-center gap-3 text-decoration-none" href="../index.html">
+            <img src="/logo.svg" alt="Core Z Logo" style="width:30px;height:30px;filter:drop-shadow(0 0 10px rgba(203,243,0,0.5));" />
+            <span class="logo-text font-bold text-lg text-white">CORE Z</span>
+          </a>
+          <button class="sidebar-close" id="sidebar-close" aria-label="Close menu">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <nav class="sidebar-nav">
+          <a class="sidebar-link" href="dashboard.html">
+            <span class="material-symbols-outlined">space_dashboard</span>
+            <span class="sidebar-link-label">Workspace</span>
+          </a>
+          <a class="sidebar-link" href="projects.html">
+            <span class="material-symbols-outlined">folder_open</span>
+            <span class="sidebar-link-label">Projects</span>
+          </a>
+          <a class="sidebar-link" href="project-new.html">
+            <span class="material-symbols-outlined">add_circle</span>
+            <span class="sidebar-link-label">New Project</span>
+          </a>
+          <a class="sidebar-link active" href="discover.html">
+            <span class="material-symbols-outlined">search</span>
+            <span class="sidebar-link-label">Discover</span>
+          </a>
+          <a class="sidebar-link" href="billing.html">
+            <span class="material-symbols-outlined">account_balance_wallet</span>
+            <span class="sidebar-link-label">Billing</span>
+          </a>
+          <a class="sidebar-link" href="profile.html">
+            <span class="material-symbols-outlined">manage_accounts</span>
+            <span class="sidebar-link-label">Profile</span>
+          </a>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-user">
+            <div class="sidebar-avatar">
+              <img src="../editor_portrait.png" alt="..." />
+            </div>
+            <div class="sidebar-user-info">
+              <span class="sidebar-user-name" data-render="user-name">...</span>
+              <span class="sidebar-user-role">Creator Workspace</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:4px">
+            <button class="sidebar-logout" title="Log Out">
+              <span class="material-symbols-outlined">logout</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+      <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+      <!-- MAIN AREA -->
+      <div class="dashboard-main" id="dashboard-main">
+
+        <!-- Desktop Topbar (hidden on mobile via CSS) -->
+        <div class="dashboard-topbar">
+          <button class="topbar-menu-btn" id="topbar-menu-btn">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <div class="topbar-logo-mobile d-flex items-center gap-2">
+            <img src="/logo.svg" alt="Core Z Logo" style="width:24px;height:24px;" />
+            <span class="logo-text font-bold text-sm text-white">CORE Z</span>
+          </div>
+          <div class="topbar-actions">
+            <button class="topbar-btn" title="Notifications">
+              <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <button class="topbar-btn sidebar-logout" title="Log Out" data-action="logout">
+              <span class="material-symbols-outlined" style="color:#ef4444">logout</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="dashboard-content" id="dashboard-content">
+
+          <!-- ============================================================
+               DISCOVER STAGE — Full black canvas, Instagram architecture
+               ============================================================ -->
+          <div class="discover-stage" id="reel-feed">
+
+            <!-- INNER FLEX ROW: [video] [right dock] -->
+            <div class="reel-stage-inner">
+
+              <!-- FIXED 9:16 VIDEO CONTAINER -->
+              <div class="reel-video-container" id="reel-video-container">
+
+                <!-- Cloudflare Stream embed for the live Discover reel -->
+                <iframe id="reel-media-player" class="reel-media-img" src="" title="Discover reel player" style="border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+                <!-- ① CATEGORY FILTER PILLS — top overlay, horizontal scroll -->
+                <div class="reel-category-bar" id="discover-category-filters">
+                  <button class="cat-pill active" data-cat="all">ALL REELS</button>
+                  <button class="cat-pill" data-cat="events">🎉 EVENTS</button>
+                  <button class="cat-pill" data-cat="realestate">🏡 REAL ESTATE</button>
+                  <button class="cat-pill" data-cat="captions">💬 CAPTIONS</button>
+                  <button class="cat-pill" data-cat="reels">⚡ TRENDY</button>
+                  <button class="cat-pill" data-cat="wedding">💍 WEDDING</button>
+                  <button class="cat-pill" data-cat="decor">🌸 DECOR</button>
+                </div>
+
+                <!-- ② MOBILE ONLY: Right Action Overlay inside video -->
+                <div class="reel-right-actions-mobile">
+                  <button class="reel-action-btn" id="reel-like-btn" title="Like & Boost Editor Ranking">
+                    <div class="reel-action-icon">
+                      <span class="material-symbols-outlined" id="like-icon-mobile" style="font-size:20px;">favorite</span>
+                    </div>
+                    <span class="reel-action-label" id="like-count-display">...</span>
+                  </button>
+
+                  <button class="reel-action-btn" id="reel-mute-btn" title="Toggle Audio">
+                    <div class="reel-action-icon">
+                      <span class="material-symbols-outlined" id="sound-icon" style="font-size:20px;">volume_off</span>
+                    </div>
+                    <span class="reel-action-label">Audio</span>
+                  </button>
+
+                  <button class="reel-action-btn" id="reel-next-btn" title="Next Reel">
+                    <div class="reel-action-icon">
+                      <span class="material-symbols-outlined" style="font-size:20px;">keyboard_arrow_down</span>
+                    </div>
+                    <span class="reel-action-label">Next</span>
+                  </button>
+                </div>
+
+                <!-- ③ BOTTOM-LEFT AUTHOR OVERLAY — Avatar + Name + HIRE pill -->
+                <div class="reel-author-overlay">
+                  <a href="#" id="open-editor-profile-trigger" title="View Editor Profile" style="display:contents;text-decoration:none;">
+                    <img src="" id="reel-editor-avatar" class="reel-author-avatar" alt="" style="background:rgba(255,255,255,0.1);"/>
+                  </a>
+                  <div class="reel-author-info">
+                    <a href="#" id="desktop-editor-profile-trigger" style="text-decoration:none;">
+                      <div class="reel-author-name-row">
+                        <span class="reel-author-name" id="reel-editor-name">Loading...</span>
+                        <span class="reel-author-badge">🟢 ELITE</span>
+                      </div>
+                    </a>
+                  </div>
+                  <button class="reel-hire-pill" id="hire-style-btn">
+                    <span class="material-symbols-outlined" style="font-size:12px;">rocket_launch</span>
+                    HIRE EDITOR
+                  </button>
+                </div>
+
+              </div>
+              <!-- END reel-video-container -->
+
+              <!-- ④ DESKTOP RIGHT DOCK — sits BESIDE video, never clipped -->
+              <div class="reel-right-dock">
+                <button class="reel-action-btn" id="reel-like-btn-desktop" title="Like & Boost Editor Ranking">
+                  <div class="reel-action-icon">
+                    <span class="material-symbols-outlined" id="like-icon-desktop" style="font-size:22px;">favorite</span>
+                  </div>
+                  <span class="reel-action-label" id="like-count-display-desktop">...</span>
+                </button>
+
+                <button class="reel-action-btn" id="reel-mute-btn-desktop" title="Toggle Audio">
+                  <div class="reel-action-icon">
+                    <span class="material-symbols-outlined" id="sound-icon-desktop" style="font-size:22px;">volume_off</span>
+                  </div>
+                  <span class="reel-action-label">Audio</span>
+                </button>
+
+                <button class="reel-action-btn" id="reel-next-btn-desktop" title="Next Reel">
+                  <div class="reel-action-icon">
+                    <span class="material-symbols-outlined" style="font-size:22px;">keyboard_arrow_down</span>
+                  </div>
+                  <span class="reel-action-label">Next</span>
+                </button>
+
+                <button class="reel-action-btn" id="reel-prev-btn" title="Previous Reel">
+                  <div class="reel-action-icon">
+                    <span class="material-symbols-outlined" style="font-size:22px;">keyboard_arrow_up</span>
+                  </div>
+                  <span class="reel-action-label">Prev</span>
+                </button>
+              </div>
+              <!-- END reel-right-dock -->
+
+            </div>
+            <!-- END reel-stage-inner -->
+
+          </div>
+          <!-- END discover-stage -->
+
+        </div>
+      </div>
+
+      <!-- MOBILE BOTTOM NAVIGATION -->
+      <nav class="mobile-bottom-nav">
+        <a class="mobile-nav-item" href="dashboard.html"><span class="material-symbols-outlined">space_dashboard</span><span>Workspace</span></a>
+        <a class="mobile-nav-item" href="projects.html"><span class="material-symbols-outlined">folder_open</span><span>Projects</span></a>
+        <a class="mobile-nav-item active" href="discover.html"><span class="material-symbols-outlined">search</span><span>Discover</span></a>
+        <a class="mobile-nav-item" href="billing.html"><span class="material-symbols-outlined">account_balance_wallet</span><span>Billing</span></a>
+        <a class="mobile-nav-item" href="profile.html"><span class="material-symbols-outlined">manage_accounts</span><span>Profile</span></a>
+      </nav>
+
+    </div>
+  </div>
+  <script type="module" src="../js/ui.js"></script>
+</body>
+</html>

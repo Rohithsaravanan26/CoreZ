@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CORE Z — Earnings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="dashboard-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <a class="sidebar-logo d-flex items-center gap-3 text-decoration-none" href="../index.html">
+            <img src="/logo.svg" alt="Core Z Logo" style="width:30px;height:30px;filter:drop-shadow(0 0 10px rgba(203,243,0,0.5));" />
+            <span class="logo-text font-bold text-lg text-white">CORE Z</span>
+          </a>
+          <button class="sidebar-close" id="sidebar-close" aria-label="Close menu">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <nav class="sidebar-nav">
+          <a class="sidebar-link" href="dashboard.html">
+            <span class="material-symbols-outlined">space_dashboard</span>
+            <span class="sidebar-link-label">Dashboard</span>
+          </a>
+          <a class="sidebar-link" href="marketplace.html">
+            <span class="material-symbols-outlined">storefront</span>
+            <span class="sidebar-link-label">Marketplace</span>
+          </a>
+          <a class="sidebar-link" href="projects.html">
+            <span class="material-symbols-outlined">movie_edit</span>
+            <span class="sidebar-link-label">My Projects</span>
+          </a>
+          <a class="sidebar-link" href="portfolio.html">
+            <span class="material-symbols-outlined">collections</span>
+            <span class="sidebar-link-label">Portfolio</span>
+          </a>
+          <a class="sidebar-link active" href="earnings.html">
+            <span class="material-symbols-outlined">payments</span>
+            <span class="sidebar-link-label">Earnings</span>
+          </a>
+          <a class="sidebar-link" href="profile.html">
+            <span class="material-symbols-outlined">manage_accounts</span>
+            <span class="sidebar-link-label">Profile</span>
+          </a>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-user">
+            <div class="sidebar-avatar">
+              <img src="../editor_portrait.png" alt="Alex Cut" />
+            </div>
+            <div class="sidebar-user-info">
+              <span class="sidebar-user-name" data-render="user-name">ALEX.MOV</span>
+              <span class="sidebar-user-role">Verified Editor</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:4px">
+            <button class="sidebar-logout" title="Log Out">
+              <span class="material-symbols-outlined">logout</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+      <div class="sidebar-overlay" id="sidebar-overlay"></div>
+      <div class="dashboard-main" id="dashboard-main">
+        <div class="dashboard-topbar">
+          <button class="topbar-menu-btn" id="topbar-menu-btn">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <div class="topbar-logo-mobile d-flex items-center gap-2">
+            <img src="/logo.svg" alt="Core Z Logo" style="width:24px;height:24px;" />
+            <span class="logo-text font-bold text-sm text-white">CORE Z</span>
+          </div>
+          <div class="topbar-actions">
+            <button class="topbar-btn" title="Notifications">
+              <span class="material-symbols-outlined">notifications</span>
+              <span class="topbar-badge">2</span>
+            </button>
+            <button class="topbar-btn" title="Help">
+              <span class="material-symbols-outlined">help_outline</span>
+            </button>
+            <button class="topbar-btn sidebar-logout" title="Log Out" data-action="logout">
+              <span class="material-symbols-outlined" style="color:#ef4444">logout</span>
+            </button>
+          </div>
+        </div>
+        <div class="dashboard-content" id="dashboard-content">
+
+          <div class="editor-workspace">
+            <div class="workspace-topbar">
+              <div>
+                <h1 class="workspace-greeting font-bold">EARNINGS &amp; PAYOUTS.</h1>
+                <p class="technical-data muted text-xs" style="margin-top:4px">
+                  <span class="avail-dot-inline avail-dot-inline--green"></span> 
+                  Instant UPI Transfers · Guaranteed Escrow Release in ₹ INR
+                </p>
+              </div>
+              <div class="topbar-actions-right">
+                <span class="status-badge text-xs font-mono font-bold px-3.5 py-1.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 d-flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-sm">verified_user</span> 100% ESCROW PROTECTED
+                </span>
+              </div>
+            </div>
+
+            <!-- Dynamic Editor Earnings Stats Container -->
+            <div class="w-full" id="editor-earnings-stats" style="margin-top:24px"></div>
+
+            <!-- Dynamic Payout History Section -->
+            <div class="section-block" style="margin-top:32px">
+              <div class="section-block-header d-flex justify-between items-center mb-4">
+                <div>
+                  <h3 class="section-block-title font-bold text-white text-base tracking-wide">PAYOUT HISTORY &amp; TRANSFERS</h3>
+                  <p class="technical-data muted text-xs mt-0.5">Track your project earnings, pending payout requests, and completed UPI releases</p>
+                </div>
+                <span class="text-xs font-mono font-bold px-3 py-1 rounded-full bg-zinc-900 text-zinc-400 border border-zinc-800 d-flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-xs text-emerald-400">bolt</span> FAST UPI DISPATCH
+                </span>
+              </div>
+              <div id="editor-payout-history"></div>
+            </div>
+
+            <!-- Payout Request Modal -->
+            <div id="payout-request-modal" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.85);z-index:9999;display:none;align-items:center;justify-content:center;backdrop-filter:blur(12px);padding:20px;">
+              <div class="neo-glass-card" style="width:100%;max-width:440px;background:linear-gradient(145deg, #18181b, #0c0c0e);border:1px solid rgba(16,185,129,0.3);border-radius:24px;padding:28px;box-shadow: 0 25px 50px -12px rgba(0,0,0,0.7), 0 0 30px rgba(16,185,129,0.15);">
+                
+                <!-- Modal Top Header -->
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;">
+                  <div style="display:flex;align-items:center;gap:12px;">
+                    <div style="width:40px;height:40px;border-radius:12px;background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);display:flex;align-items:center;justify-content:center;">
+                      <span class="material-symbols-outlined" style="color:#34d399;font-size:22px;">account_balance_wallet</span>
+                    </div>
+                    <div>
+                      <h3 style="margin:0;font-size:16px;font-weight:900;color:#ffffff;letter-spacing:0.04em;">REQUEST PAYOUT</h3>
+                      <span style="font-size:11px;color:#71717a;font-family:monospace;">Instant UPI Transfer</span>
+                    </div>
+                  </div>
+                  <button type="button" id="close-payout-modal-btn" style="width:32px;height:32px;border-radius:50%;background:rgba(39,39,42,0.8);border:1px solid rgba(63,63,70,0.6);color:#a1a1aa;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;">
+                    <span class="material-symbols-outlined" style="font-size:18px;">close</span>
+                  </button>
+                </div>
+                
+                <!-- Amount Highlight Card -->
+                <div style="background:rgba(0,0,0,0.5);border:1px solid rgba(39,39,42,0.8);border-radius:16px;padding:20px;text-align:center;margin-bottom:24px;position:relative;overflow:hidden;">
+                  <div style="position:absolute;top:-20px;right:-20px;width:80px;height:80px;background:rgba(16,185,129,0.1);filter:blur(20px);border-radius:50%;"></div>
+                  <div style="font-size:10px;font-weight:800;letter-spacing:0.1em;color:#71717a;text-transform:uppercase;margin-bottom:6px;">AVAILABLE FOR INSTANT PAYOUT</div>
+                  <div style="font-size:36px;font-weight:900;color:#34d399;font-family:monospace;letter-spacing:-0.02em;" id="payout-modal-amount">₹0</div>
+                  <div style="display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#a1a1aa;margin-top:8px;padding:4px 12px;background:rgba(24,24,27,0.8);border-radius:20px;border:1px solid rgba(39,39,42,0.8);" id="payout-modal-projects-count">
+                    0 projects ready
+                  </div>
+                </div>
+
+                <!-- UPI Input Section -->
+                <div style="margin-bottom:24px;">
+                  <label style="display:block;font-size:11px;font-weight:800;letter-spacing:0.05em;color:#d4d4d8;margin-bottom:8px;text-transform:uppercase;">ENTER YOUR UPI ID</label>
+                  <div style="position:relative;display:flex;align-items:center;">
+                    <span class="material-symbols-outlined" style="position:absolute;left:14px;color:#71717a;font-size:20px;pointer-events:none;">qr_code_2</span>
+                    <input type="text" id="payout-upi-id" style="width:100%;height:48px;background:rgba(0,0,0,0.6);border:1px solid rgba(63,63,70,0.8);border-radius:12px;padding-left:46px;padding-right:16px;color:#ffffff;font-family:monospace;font-size:14px;outline:none;transition:border-color 0.2s;" placeholder="e.g. yourname@okicici" required />
+                  </div>
+                  <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:#71717a;margin-top:8px;">
+                    <span class="material-symbols-outlined" style="font-size:14px;color:#34d399;">verified</span>
+                    <span>Direct bank dispatch via UPI within 24 hours</span>
+                  </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="button" id="submit-payout-btn" style="width:100%;height:48px;border-radius:12px;background:linear-gradient(135deg, #34d399, #10b981);color:#000000;font-size:12px;font-weight:900;letter-spacing:0.08em;text-transform:uppercase;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 20px rgba(16,185,129,0.35);transition:transform 0.2s, box-shadow 0.2s;">
+                  CONFIRM &amp; REQUEST PAYOUT <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <nav class="mobile-bottom-nav">
+        <a class="mobile-nav-item" href="dashboard.html"><span class="material-symbols-outlined">space_dashboard</span><span>Dashboard</span></a>
+        <a class="mobile-nav-item" href="marketplace.html"><span class="material-symbols-outlined">storefront</span><span>Marketplace</span></a>
+        <a class="mobile-nav-item" href="projects.html"><span class="material-symbols-outlined">folder_open</span><span>My Edits</span></a>
+        <a class="mobile-nav-item active" href="earnings.html"><span class="material-symbols-outlined">payments</span><span>Earnings</span></a>
+        <a class="mobile-nav-item" href="profile.html"><span class="material-symbols-outlined">account_circle</span><span>Profile</span></a>
+      </nav>
+    </div>
+  </div>
+  <script type="module" src="/js/ui.js"></script>
+</body>
+</html>

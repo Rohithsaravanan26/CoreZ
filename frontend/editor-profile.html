@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CORE Z — Editor Showcase Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+  <style>
+    .profile-banner {
+      background: linear-gradient(180deg, rgba(203, 243, 0, 0.15) 0%, rgba(18, 18, 22, 0.95) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 24px;
+      padding: 32px;
+      backdrop-filter: blur(16px);
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class="dashboard-shell">
+      
+      <!-- SIDEBAR NAVIGATION -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <a class="sidebar-logo d-flex items-center gap-3 text-decoration-none" href="index.html">
+            <img src="assets/logo.svg" alt="Core Z Logo" style="width:30px;height:30px;filter:drop-shadow(0 0 10px rgba(203,243,0,0.5));" />
+            <span class="logo-text font-bold text-lg text-white">CORE Z</span>
+          </a>
+          <button class="sidebar-close" id="sidebar-close" aria-label="Close menu">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <nav class="sidebar-nav">
+          <a class="sidebar-link" href="client/dashboard.html">
+            <span class="material-symbols-outlined">space_dashboard</span>
+            <span class="sidebar-link-label">Workspace</span>
+          </a>
+          <a class="sidebar-link active" href="client/discover.html">
+            <span class="material-symbols-outlined">search</span>
+            <span class="sidebar-link-label">Discover</span>
+          </a>
+          <a class="sidebar-link" href="client/projects.html">
+            <span class="material-symbols-outlined">folder_open</span>
+            <span class="sidebar-link-label">Projects</span>
+          </a>
+          <a class="sidebar-link" href="ops/dashboard.html">
+            <span class="material-symbols-outlined">shield</span>
+            <span class="sidebar-link-label">Ops Command</span>
+          </a>
+        </nav>
+      </aside>
+      <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+      <!-- MAIN CONTENT -->
+      <div class="dashboard-main" id="dashboard-main">
+        
+        <div class="dashboard-topbar">
+          <button class="topbar-menu-btn" id="topbar-menu-btn"><span class="material-symbols-outlined">menu</span></button>
+          <div class="topbar-logo-mobile d-flex items-center gap-2">
+            <img src="assets/logo.svg" alt="Core Z Logo" style="width:24px;height:24px;" />
+            <span class="logo-text font-bold text-sm text-white">CORE Z</span>
+          </div>
+          <div class="topbar-actions">
+            <a href="client/discover.html" class="neo-btn-outline py-1.5 px-3 text-xs font-bold no-underline" style="border-color:#cbf300;color:#cbf300;">
+              ← BACK TO DISCOVER
+            </a>
+          </div>
+        </div>
+
+        <div class="dashboard-content" id="dashboard-content">
+          <div class="workspace">
+            
+            <!-- PROFILE BANNER HEADER -->
+            <div class="profile-banner mb-8">
+              <div class="d-flex justify-between items-start flex-wrap gap-6">
+                <div class="d-flex items-center gap-4">
+                  <div class="w-16 h-16 rounded-2xl bg-lime-400/20 text-lime-400 font-mono font-bold text-xl flex items-center justify-center border-2 border-lime-400" id="editor-avatar-box">
+                    AM
+                  </div>
+                  <div>
+                    <div class="d-flex items-center gap-3 flex-wrap">
+                      <h1 class="workspace-greeting font-bold text-3xl text-white" style="margin:0;" id="editor-handle-name">@ALEX.MOV</h1>
+                      <span class="status-badge text-xs font-mono font-bold px-3 py-1 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">🟢 VERIFIED TOP 5% NETWORK</span>
+                    </div>
+                    <p class="text-xs text-zinc-300 font-mono mt-1">Specialist in Real Estate Walkthroughs, Kinetic Captions &amp; High-Retention Social Reels</p>
+                    <div class="technical-data muted text-xs mt-1">Software Stack: Premiere Pro · After Effects · DaVinci Resolve · Photoshop</div>
+                  </div>
+                </div>
+
+                <div class="d-flex items-center gap-3">
+                  <button class="neo-btn-primary py-3 px-6 text-xs font-bold uppercase" id="profile-hire-btn" style="background:#cbf300;color:#000;">
+                    <span class="material-symbols-outlined text-sm">bolt</span> HIRE THIS EDITOR FOR A BRIEF
+                  </button>
+                </div>
+              </div>
+
+              <!-- METRICS GRID -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6 pt-6 border-t border-zinc-800">
+                <div class="p-4 rounded-xl bg-black/60 border border-zinc-800">
+                  <span class="technical-data muted text-[11px] font-mono block">TRUST SCORE</span>
+                  <strong class="acid-text text-xl font-mono font-bold">94% ELITE</strong>
+                </div>
+                <div class="p-4 rounded-xl bg-black/60 border border-zinc-800">
+                  <span class="technical-data muted text-[11px] font-mono block">RATING</span>
+                  <strong class="text-white text-xl font-mono font-bold">5.0 ★ (48 Reviews)</strong>
+                </div>
+                <div class="p-4 rounded-xl bg-black/60 border border-zinc-800">
+                  <span class="technical-data muted text-[11px] font-mono block">ON-TIME SLA</span>
+                  <strong class="text-emerald-400 text-xl font-mono font-bold">100% EXPRESS</strong>
+                </div>
+                <div class="p-4 rounded-xl bg-black/60 border border-zinc-800">
+                  <span class="technical-data muted text-[11px] font-mono block">PAST DELIVERIES</span>
+                  <strong class="text-purple-300 text-xl font-mono font-bold">48 BRIEFS</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- SHOWCASE REELS & PAST WORKS PORTFOLIO -->
+            <div class="mb-8">
+              <div class="d-flex justify-between items-center mb-4">
+                <h3 class="section-block-title font-bold text-white text-xl d-flex items-center gap-2" style="margin:0;">
+                  <span class="material-symbols-outlined acid-text">collections</span>
+                  <span>SHOWCASE REELS &amp; PAST DELIVERED PROJECTS</span>
+                </h3>
+                <span class="technical-data muted text-xs font-mono">CLICK ANY REEL TO PREVIEW</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                
+                <!-- Reel 1 -->
+                <div class="reel-grid-item group relative aspect-[9/16] rounded-2xl overflow-hidden bg-black border border-zinc-800 hover:border-lime-400 transition-all cursor-pointer" data-title="Luxury Villa Walkthrough" data-cat="realestate">
+                  <img src="assets/cinematic_footage.png" alt="Luxury Villa Walkthrough" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-85" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent p-4 d-flex flex-col justify-end">
+                    <span class="status-badge text-xs font-mono font-bold px-2 py-0.5 rounded bg-black/80 text-amber-300 border border-amber-500/30 mb-2 w-fit">🏢 REAL ESTATE</span>
+                    <h4 class="font-bold text-white text-base" style="margin:0;">LUXURY VILLA WALKTHROUGH</h4>
+                    <span class="text-xs text-zinc-400 font-mono mt-1">4K 60fps · Beat-Synced Motion Cut</span>
+                  </div>
+                </div>
+
+                <!-- Reel 2 -->
+                <div class="reel-grid-item group relative aspect-[9/16] rounded-2xl overflow-hidden bg-black border border-zinc-800 hover:border-lime-400 transition-all cursor-pointer" data-title="Speed Ramp Commercial" data-cat="commercial">
+                  <img src="assets/cinematic_footage.png" alt="Speed Ramp Commercial" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-85" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent p-4 d-flex flex-col justify-end">
+                    <span class="status-badge text-xs font-mono font-bold px-2 py-0.5 rounded bg-black/80 text-lime-400 border border-lime-400/30 mb-2 w-fit">⚡ COMMERCIAL</span>
+                    <h4 class="font-bold text-white text-base" style="margin:0;">SPEED RAMP PROMO</h4>
+                    <span class="text-xs text-zinc-400 font-mono mt-1">Kinetic Captions &amp; Sound Design</span>
+                  </div>
+                </div>
+
+                <!-- Reel 3 -->
+                <div class="reel-grid-item group relative aspect-[9/16] rounded-2xl overflow-hidden bg-black border border-zinc-800 hover:border-lime-400 transition-all cursor-pointer" data-title="Event Highlights Edit" data-cat="events">
+                  <img src="assets/cinematic_footage.png" alt="Event Highlights Edit" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-85" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent p-4 d-flex flex-col justify-end">
+                    <span class="status-badge text-xs font-mono font-bold px-2 py-0.5 rounded bg-black/80 text-purple-300 border border-purple-500/30 mb-2 w-fit">🎉 EVENT EDITS</span>
+                    <h4 class="font-bold text-white text-base" style="margin:0;">EVENT HIGHLIGHTS REEL</h4>
+                    <span class="text-xs text-zinc-400 font-mono mt-1">Cinematic Color Grade &amp; Beat Sync</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script type="module" src="./js/ui.js"></script>
+</body>
+</html>

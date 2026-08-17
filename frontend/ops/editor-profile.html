@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CORE Z — Ops Editor Profile Inspection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="dashboard-shell">
+      
+      <!-- OPS SIDEBAR NAVIGATION -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <a class="sidebar-logo d-flex items-center gap-3 text-decoration-none" href="../index.html">
+            <img src="/logo.svg" alt="Core Z Logo" style="width:30px;height:30px;filter:drop-shadow(0 0 10px rgba(250,204,21,0.6));" />
+            <span class="logo-text font-bold text-lg text-white">CORE Z OPS</span>
+          </a>
+          <button class="sidebar-close" id="sidebar-close" aria-label="Close menu">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <nav class="sidebar-nav">
+          <a class="sidebar-link" href="dashboard.html">
+            <span class="material-symbols-outlined">space_dashboard</span>
+            <span class="sidebar-link-label">Command Center</span>
+          </a>
+          <a class="sidebar-link active" href="matching.html">
+            <span class="material-symbols-outlined">psychology</span>
+            <span class="sidebar-link-label">Bid Engine</span>
+          </a>
+          <a class="sidebar-link" href="qa-gate.html">
+            <span class="material-symbols-outlined">verified</span>
+            <span class="sidebar-link-label">Draft QA Gate</span>
+          </a>
+          <a class="sidebar-link" href="payments.html">
+            <span class="material-symbols-outlined">receipt_long</span>
+            <span class="sidebar-link-label">Payment Proof Ops</span>
+          </a>
+          <a class="sidebar-link" href="payouts.html">
+            <span class="material-symbols-outlined">account_balance_wallet</span>
+            <span class="sidebar-link-label">Editor Payouts</span>
+          </a>
+          <a class="sidebar-link" href="moderation.html">
+            <span class="material-symbols-outlined">security</span>
+            <span class="sidebar-link-label">Moderation Audit</span>
+          </a>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-user">
+            <div class="sidebar-avatar">
+              <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#facc15,#a3e635);display:flex;align-items:center;justify-content:center">
+                <span class="material-symbols-outlined" style="font-size:20px;color:#000">shield</span>
+              </div>
+            </div>
+            <div class="sidebar-user-info">
+              <span class="sidebar-user-name">OPS COMMAND</span>
+              <span class="sidebar-user-role">Platform Admin</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+      <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+      <!-- MAIN CONTENT -->
+      <div class="dashboard-main" id="dashboard-main">
+        
+        <!-- Sticky Topbar -->
+        <div class="dashboard-topbar">
+          <button class="topbar-menu-btn" id="topbar-menu-btn">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <div class="topbar-logo-mobile d-flex items-center gap-2">
+            <img src="/logo.svg" alt="Core Z Logo" style="width:24px;height:24px;" />
+            <span class="logo-text font-bold text-sm text-white">CORE Z OPS</span>
+          </div>
+          <div class="topbar-actions">
+            <a href="matching.html" class="d-flex items-center gap-1 text-xs text-amber-400 hover:text-white text-decoration-none font-bold">
+              <span class="material-symbols-outlined" style="font-size:18px;">arrow_back</span>
+              <span>Back to Bid Matching Engine</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="dashboard-content" id="dashboard-content" style="max-width: 960px; margin: 0 auto;">
+          
+          <!-- OPS BACK BUTTON -->
+          <div class="mb-4">
+            <a href="matching.html" class="label-caps muted font-bold text-xs no-underline hover:text-white transition-colors d-inline-flex items-center gap-1">
+              <span class="material-symbols-outlined text-sm">arrow_back</span> BACK TO BID MATCHING ENGINE
+            </a>
+          </div>
+
+          <!-- INSTAGRAM CREATOR PROFILE HERO CARD (EXACT DISCOVER STYLE) -->
+          <div class="ig-profile-card mb-6">
+            <div class="ig-header-row">
+              
+              <!-- Left: Avatar with Ring & Verified Badge -->
+              <div class="ig-avatar-wrapper">
+                <img src="/logo.svg" id="editor-avatar-img" class="ig-avatar-img" alt="Editor Avatar" />
+                <span class="ig-verified-badge" title="Verified Elite Creator">✓ ELITE</span>
+              </div>
+
+              <!-- Right: Profile Info, Stats & CTAs -->
+              <div class="ig-profile-main">
+                
+                <!-- Handle & Status Badge -->
+                <div class="ig-handle-row">
+                  <h1 class="ig-handle" id="ops-editor-handle">@Atti25.studios</h1>
+                  <span class="status-badge status-badge--acid" style="font-size:10px;">🟢 VERIFIED CORE Z CREATOR</span>
+                </div>
+
+                <!-- Horizontal Instagram Stats Row: [3 Reels] [4.9 Rating] [1.4k Likes] [24h SLA] -->
+                <div class="ig-stats-row">
+                  <div class="ig-stat-item">
+                    <span class="ig-stat-num" id="editor-reels-count">3</span>
+                    <span>reels</span>
+                  </div>
+                  <div class="ig-stat-item">
+                    <span class="ig-stat-num" style="color:#facc15;">4.9 ★</span>
+                    <span>rating (48 reviews)</span>
+                  </div>
+                  <div class="ig-stat-item">
+                    <span class="ig-stat-num" id="editor-likes-count">1.4k</span>
+                    <span>likes</span>
+                  </div>
+                  <div class="ig-stat-item">
+                    <span class="ig-stat-num" style="color:var(--acid-lime);">⚡ 24h</span>
+                    <span>SLA</span>
+                  </div>
+                  <div class="ig-stat-item">
+                    <span class="ig-stat-num" style="color:#34d399;" id="ops-editor-trust">96%</span>
+                    <span>Trust Score</span>
+                  </div>
+                </div>
+
+                <!-- Bio & Specialty Tags -->
+                <p class="ig-bio" id="editor-bio">
+                  Senior Event &amp; Festival Specialist. High-energy kinetic cuts, beat sync, speed ramps &amp; cinematic color grading.
+                </p>
+
+                <div class="d-flex gap-2 mb-4" style="flex-wrap:wrap;">
+                  <span class="spec-pill">🎉 Event &amp; Festival Edits</span>
+                  <span class="spec-pill">⚡ Kinetic Captions</span>
+                  <span class="spec-pill">🏡 Real Estate Tours</span>
+                </div>
+
+                <!-- Ops Action Button -->
+                <div class="ig-actions-row">
+                  <button type="button" class="neo-btn-primary py-3 px-6 text-xs font-bold uppercase tracking-wider d-flex items-center gap-2" id="ops-assign-profile-btn" style="background:#cbf300;color:#000;box-shadow:0 0 20px rgba(200,255,0,0.4);flex:1;justify-content:center;">
+                    <span class="material-symbols-outlined" style="font-size:18px">bolt</span>
+                    <span>ASSIGN THIS EDITOR TO BRIEF (#proj_msvxr96q)</span>
+                  </button>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- INSTAGRAM 3-COLUMN COMPACT REELS GRID (EXACT DISCOVER STYLE) -->
+          <div class="mb-8">
+            <div class="d-flex justify-between items-center mb-3 px-1">
+              <h2 class="font-bold text-white text-sm font-mono d-flex items-center gap-2" style="margin:0;letter-spacing:0.04em;">
+                <span class="material-symbols-outlined acid-text" style="font-size:18px;">grid_on</span>
+                <span>SHOWCASE REELS PORTFOLIO</span>
+              </h2>
+              <span class="text-xs muted">Verified editor portfolio &amp; past works</span>
+            </div>
+
+            <!-- 3 Columns on both Mobile and Desktop -->
+            <div class="ig-reels-grid-3col" id="editor-reels-grid">
+              
+              <!-- Reel Tile 1 -->
+              <div class="ig-reel-tile" data-reel-id="reel-1" data-title="Summer Festival After-Movie" data-cat="events" data-img="/editor_portrait.png">
+                <img src="/editor_portrait.png" class="ig-reel-img" alt="Summer Festival After-Movie" />
+                <span class="material-symbols-outlined ig-play-center" style="font-size:36px;">play_circle</span>
+                <div class="ig-reel-overlay">
+                  <span class="ig-reel-badge">🎉 EVENTS</span>
+                  <div>
+                    <h4 class="ig-reel-title">Summer Festival After-Movie</h4>
+                    <span class="ig-reel-likes">❤️ 1.4k</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Reel Tile 2 -->
+              <div class="ig-reel-tile" data-reel-id="reel-2" data-title="Luxury Villa Architectural Reveal" data-cat="realestate" data-img="../assets/hero_studio.png">
+                <img src="../assets/hero_studio.png" class="ig-reel-img" alt="Luxury Villa Architectural Reveal" />
+                <span class="material-symbols-outlined ig-play-center" style="font-size:36px;">play_circle</span>
+                <div class="ig-reel-overlay">
+                  <span class="ig-reel-badge" style="color:#fff;border-color:rgba(255,255,255,0.3);background:rgba(255,255,255,0.1);">🏡 REAL ESTATE</span>
+                  <div>
+                    <h4 class="ig-reel-title">Luxury Villa Architectural Reveal</h4>
+                    <span class="ig-reel-likes">❤️ 980</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Reel Tile 3 -->
+              <div class="ig-reel-tile" data-reel-id="reel-3" data-title="Grand Stage &amp; Floral Reveal" data-cat="decor" data-img="../assets/raw_footage.png">
+                <img src="../assets/raw_footage.png" class="ig-reel-img" alt="Grand Stage &amp; Floral Reveal" />
+                <span class="material-symbols-outlined ig-play-center" style="font-size:36px;">play_circle</span>
+                <div class="ig-reel-overlay">
+                  <span class="ig-reel-badge">🌸 STAGE &amp; DECOR</span>
+                  <div>
+                    <h4 class="ig-reel-title">Grand Stage &amp; Floral Reveal</h4>
+                    <span class="ig-reel-likes">❤️ 2.1k</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <script type="module" src="../js/ui.js"></script>
+</body>
+</html>

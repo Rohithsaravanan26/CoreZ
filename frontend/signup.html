@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CORE Z — Join the Network</title>
+  <meta name="description" content="Choose your role: Client or Editor. Join the Core Z creative network." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="signup-chooser">
+      <nav class="auth-topnav">
+        <a href="index.html" class="nav-logo d-flex items-center gap-2 text-decoration-none">
+          <img src="assets/logo.svg" alt="Core Z Logo" style="width:28px;height:28px;filter:drop-shadow(0 0 10px rgba(203,243,0,0.5));" />
+          <span class="logo-text font-bold text-base text-white">CORE Z</span>
+        </a>
+        <a href="login.html" class="nav-login">ALREADY A MEMBER? LOG IN →</a>
+      </nav>
+
+      <div class="signup-chooser-body">
+        <div class="signup-chooser-header">
+          <h1 class="display-lg" style="font-size:clamp(32px,5vw,56px)">JOIN CORE Z.</h1>
+          <p class="technical-data muted" style="margin-top:12px;font-size:18px">Choose your role in the network.</p>
+        </div>
+
+        <div class="signup-chooser-grid">
+          <!-- CLIENT CARD -->
+          <div class="chooser-card" id="choose-client">
+            <div class="chooser-card-icon">
+              <span class="material-symbols-outlined">corporate_fare</span>
+            </div>
+            <div class="chooser-card-body">
+              <div class="chooser-card-tag label-caps">FOR BRANDS & CREATORS</div>
+              <h2 class="chooser-card-title">I'M A CLIENT</h2>
+              <p class="technical-data muted chooser-card-desc">
+                I need to hire creative talent, manage productions, and deliver content at scale.
+              </p>
+              <ul class="chooser-features">
+                <li><span class="material-symbols-outlined">check</span> Post projects & get matched</li>
+                <li><span class="material-symbols-outlined">check</span> Manage revisions & delivery</li>
+                <li><span class="material-symbols-outlined">check</span> Build a retained creative team</li>
+              </ul>
+            </div>
+            <a href="signup-client.html" class="btn-primary chooser-cta">
+              START AS A CLIENT <span class="material-symbols-outlined">arrow_forward</span>
+            </a>
+          </div>
+
+          <!-- DIVIDER -->
+          <div class="chooser-divider">
+            <div class="chooser-divider-line"></div>
+            <span class="chooser-divider-text label-caps muted">OR</span>
+            <div class="chooser-divider-line"></div>
+          </div>
+
+          <!-- EDITOR CARD -->
+          <div class="chooser-card chooser-card--editor" id="choose-editor">
+            <div class="chooser-card-icon acid-text">
+              <span class="material-symbols-outlined">movie_edit</span>
+            </div>
+            <div class="chooser-card-body">
+              <div class="chooser-card-tag label-caps acid-text">FOR EDITORS & CREATIVES</div>
+              <h2 class="chooser-card-title">I'M AN EDITOR</h2>
+              <p class="technical-data muted chooser-card-desc">
+                I want to find premium projects, build my reputation, and grow my creative business.
+              </p>
+              <ul class="chooser-features">
+                <li><span class="material-symbols-outlined">check</span> Get matched to relevant projects</li>
+                <li><span class="material-symbols-outlined">check</span> Build a multi-dimensional reputation</li>
+                <li><span class="material-symbols-outlined">check</span> Earn repeat clients automatically</li>
+              </ul>
+            </div>
+            <a href="signup-editor.html" class="btn-primary chooser-cta">
+              JOIN AS AN EDITOR <span class="material-symbols-outlined">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="signup-chooser-stats">
+          <div class="chooser-stat">
+            <span class="chooser-stat-num">2,400+</span>
+            <span class="chooser-stat-label label-caps muted">EDITORS</span>
+          </div>
+          <div class="chooser-stat-sep"></div>
+          <div class="chooser-stat">
+            <span class="chooser-stat-num">12,000+</span>
+            <span class="chooser-stat-label label-caps muted">PROJECTS</span>
+          </div>
+          <div class="chooser-stat-sep"></div>
+          <div class="chooser-stat">
+            <span class="chooser-stat-num">98%</span>
+            <span class="chooser-stat-label label-caps muted">MATCH RATE</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

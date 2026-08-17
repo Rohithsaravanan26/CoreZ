@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CORE Z — Top 3 Editor Portfolio Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="dashboard-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <a class="sidebar-logo d-flex items-center gap-3 text-decoration-none" href="../index.html">
+            <img src="/logo.svg" alt="Core Z Logo" style="width:30px;height:30px;filter:drop-shadow(0 0 10px rgba(192,132,252,0.5));" />
+            <span class="logo-text font-bold text-lg text-white">CORE Z</span>
+          </a>
+          <button class="sidebar-close" id="sidebar-close" aria-label="Close menu">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <nav class="sidebar-nav">
+          <a class="sidebar-link" href="dashboard.html">
+            <span class="material-symbols-outlined">space_dashboard</span>
+            <span class="sidebar-link-label">Dashboard</span>
+          </a>
+          <a class="sidebar-link" href="marketplace.html">
+            <span class="material-symbols-outlined">storefront</span>
+            <span class="sidebar-link-label">Marketplace</span>
+          </a>
+          <a class="sidebar-link" href="projects.html">
+            <span class="material-symbols-outlined">movie_edit</span>
+            <span class="sidebar-link-label">My Projects</span>
+          </a>
+          <a class="sidebar-link active" href="portfolio.html">
+            <span class="material-symbols-outlined">collections</span>
+            <span class="sidebar-link-label">Portfolio</span>
+          </a>
+          <a class="sidebar-link" href="earnings.html">
+            <span class="material-symbols-outlined">payments</span>
+            <span class="sidebar-link-label">Earnings</span>
+          </a>
+          <a class="sidebar-link" href="profile.html">
+            <span class="material-symbols-outlined">manage_accounts</span>
+            <span class="sidebar-link-label">Profile</span>
+          </a>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-user">
+            <div class="sidebar-avatar">
+              <img src="../editor_portrait.png" alt="ALEX.MOV" />
+            </div>
+            <div class="sidebar-user-info">
+              <span class="sidebar-user-name" id="sidebar-portfolio-editor-name">...</span>
+              <span class="sidebar-user-role">Verified Editor</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:4px">
+            <button class="sidebar-logout" title="Log Out">
+              <span class="material-symbols-outlined">logout</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+      <div class="sidebar-overlay" id="sidebar-overlay"></div>
+      <div class="dashboard-main" id="dashboard-main">
+        <div class="dashboard-topbar">
+          <button class="topbar-menu-btn" id="topbar-menu-btn">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <div class="topbar-logo-mobile d-flex items-center gap-2">
+            <img src="/logo.svg" alt="Core Z Logo" style="width:24px;height:24px;" />
+            <span class="logo-text font-bold text-sm text-white">CORE Z</span>
+          </div>
+          <div class="topbar-actions">
+            <button class="topbar-btn" title="Notifications">
+              <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <button class="topbar-btn sidebar-logout" title="Log Out" data-action="logout">
+              <span class="material-symbols-outlined" style="color:#ef4444">logout</span>
+            </button>
+          </div>
+        </div>
+        <div class="dashboard-content" id="dashboard-content">
+
+          <div class="workspace">
+            <div class="workspace-topbar">
+              <div>
+                <h1 class="workspace-greeting font-bold">YOUR TOP 3 SHOWCASE STUDIO.</h1>
+                <p class="technical-data muted text-xs" style="margin-top:4px">Manage your 3 featured video reels. These render live on Client Discover feeds matching your specialized category.</p>
+              </div>
+            </div>
+
+            <!-- Top 3 Showcase Edits List Layout -->
+            <form id="portfolio-form" class="space-y-4" style="margin-top:24px;max-width:840px;">
+              
+              <!-- Showcase Edit 1 -->
+              <div class="neo-glass-card p-5 border border-zinc-800 rounded-2xl space-y-4" id="portfolio-card-1">
+                <div class="d-flex justify-between items-center pb-2 border-b border-zinc-800/80">
+                  <div class="d-flex items-center gap-2">
+                    <span class="label-caps text-purple-400 font-mono text-xs font-bold">SHOWCASE REEL #1 (PRIMARY FEATURED)</span>
+                    <span class="status-badge text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">LIVE ON DISCOVER ✓</span>
+                  </div>
+                  <button type="button" class="text-xs text-rose-400 hover:text-rose-300 font-bold d-flex items-center gap-1 clear-portfolio-reel-btn" data-reel="1">
+                    <span class="material-symbols-outlined text-xs">delete</span> REMOVE REEL
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label class="form-label-unified">REEL TITLE</label>
+                    <input type="text" id="portfolio-reel1-title" class="form-input-unified" placeholder="e.g. Summer Music Festival After-Movie" required />
+                  </div>
+                  <div>
+                    <label class="form-label-unified">DEDICATED DISCOVER CATEGORY</label>
+                    <select id="portfolio-reel1-cat" class="form-select-unified">
+                      <option value="events" selected>🎉 Event Edits (Concerts &amp; After-movies)</option>
+                      <option value="realestate">🏡 Real Estate Edits (Property &amp; Drone Tours)</option>
+                      <option value="captions">💬 Caption Edits (Hormozi Kinetic Captions)</option>
+                      <option value="reels">⚡ Trendy Reels (High-Retention Shorts)</option>
+                      <option value="wedding">💍 College &amp; Wedding (Highlights &amp; Fests)</option>
+                      <option value="decor">🌸 Event Decor Edits (Venue Reveal)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="form-label-unified">SHOWCASE VIDEO FILE (MP4 / MOV)</label>
+                  <input type="file" accept="video/mp4,video/mov,video/webm" id="portfolio-file-1" class="hidden" />
+                  <label for="portfolio-file-1" class="form-input-unified d-flex items-center gap-2 cursor-pointer text-purple-300 hover:border-purple-400 transition-all" style="justify-content:center;background:rgba(192,132,252,0.08)!important;border:1px dashed #c084fc!important;">
+                    <span class="material-symbols-outlined text-purple-400">upload_file</span>
+                    <span id="portfolio-file-1-label">UPLOAD FILE DIRECT TO CLOUDFLARE</span>
+                  </label>
+                </div>
+                <iframe id="portfolio-preview-1" class="w-full rounded-xl bg-black" title="Showcase reel 1 preview" style="display:none;aspect-ratio:9 / 16;border:0;max-height:420px;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+
+              <!-- Showcase Edit 2 -->
+              <div class="neo-glass-card p-5 border border-zinc-800 rounded-2xl space-y-4" id="portfolio-card-2">
+                <div class="d-flex justify-between items-center pb-2 border-b border-zinc-800/80">
+                  <div class="d-flex items-center gap-2">
+                    <span class="label-caps text-purple-400 font-mono text-xs font-bold">SHOWCASE REEL #2</span>
+                    <span class="status-badge text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">LIVE ON DISCOVER ✓</span>
+                  </div>
+                  <button type="button" class="text-xs text-rose-400 hover:text-rose-300 font-bold d-flex items-center gap-1 clear-portfolio-reel-btn" data-reel="2">
+                    <span class="material-symbols-outlined text-xs">delete</span> REMOVE REEL
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label class="form-label-unified">REEL TITLE</label>
+                    <input type="text" id="portfolio-reel2-title" class="form-input-unified" placeholder="e.g. Modern Penthouse Drone Tour" />
+                  </div>
+                  <div>
+                    <label class="form-label-unified">DEDICATED DISCOVER CATEGORY</label>
+                    <select id="portfolio-reel2-cat" class="form-select-unified">
+                      <option value="events">🎉 Event Edits (Concerts &amp; After-movies)</option>
+                      <option value="realestate" selected>🏡 Real Estate Edits (Property &amp; Drone Tours)</option>
+                      <option value="captions">💬 Caption Edits (Hormozi Kinetic Captions)</option>
+                      <option value="reels">⚡ Trendy Reels (High-Retention Shorts)</option>
+                      <option value="wedding">💍 College &amp; Wedding (Highlights &amp; Fests)</option>
+                      <option value="decor">🌸 Event Decor Edits (Venue Reveal)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="form-label-unified">SHOWCASE VIDEO FILE (MP4 / MOV)</label>
+                  <input type="file" accept="video/mp4,video/mov,video/webm" id="portfolio-file-2" class="hidden" />
+                  <label for="portfolio-file-2" class="form-input-unified d-flex items-center gap-2 cursor-pointer text-purple-300 hover:border-purple-400 transition-all" style="justify-content:center;background:rgba(192,132,252,0.08)!important;border:1px dashed #c084fc!important;">
+                    <span class="material-symbols-outlined text-purple-400">upload_file</span>
+                    <span id="portfolio-file-2-label">UPLOAD FILE DIRECT TO CLOUDFLARE</span>
+                  </label>
+                </div>
+                <iframe id="portfolio-preview-2" class="w-full rounded-xl bg-black" title="Showcase reel 2 preview" style="display:none;aspect-ratio:9 / 16;border:0;max-height:420px;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+
+              <!-- Showcase Edit 3 -->
+              <div class="neo-glass-card p-5 border border-zinc-800 rounded-2xl space-y-4" id="portfolio-card-3">
+                <div class="d-flex justify-between items-center pb-2 border-b border-zinc-800/80">
+                  <div class="d-flex items-center gap-2">
+                    <span class="label-caps text-purple-400 font-mono text-xs font-bold">SHOWCASE REEL #3</span>
+                    <span class="status-badge text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">LIVE ON DISCOVER ✓</span>
+                  </div>
+                  <button type="button" class="text-xs text-rose-400 hover:text-rose-300 font-bold d-flex items-center gap-1 clear-portfolio-reel-btn" data-reel="3">
+                    <span class="material-symbols-outlined text-xs">delete</span> REMOVE REEL
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label class="form-label-unified">REEL TITLE</label>
+                    <input type="text" id="portfolio-reel3-title" class="form-input-unified" placeholder="e.g. Hormozi-Style Kinetic Captions" />
+                  </div>
+                  <div>
+                    <label class="form-label-unified">DEDICATED DISCOVER CATEGORY</label>
+                    <select id="portfolio-reel3-cat" class="form-select-unified">
+                      <option value="events">🎉 Event Edits (Concerts &amp; After-movies)</option>
+                      <option value="realestate">🏡 Real Estate Edits (Property &amp; Drone Tours)</option>
+                      <option value="captions" selected>💬 Caption Edits (Hormozi Kinetic Captions)</option>
+                      <option value="reels">⚡ Trendy Reels (High-Retention Shorts)</option>
+                      <option value="wedding">💍 College &amp; Wedding (Highlights &amp; Fests)</option>
+                      <option value="decor">🌸 Event Decor Edits (Venue Reveal)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="form-label-unified">SHOWCASE VIDEO FILE (MP4 / MOV)</label>
+                  <input type="file" accept="video/mp4,video/mov,video/webm" id="portfolio-file-3" class="hidden" />
+                  <label for="portfolio-file-3" class="form-input-unified d-flex items-center gap-2 cursor-pointer text-purple-300 hover:border-purple-400 transition-all" style="justify-content:center;background:rgba(192,132,252,0.08)!important;border:1px dashed #c084fc!important;">
+                    <span class="material-symbols-outlined text-purple-400">upload_file</span>
+                    <span id="portfolio-file-3-label">UPLOAD FILE DIRECT TO CLOUDFLARE</span>
+                  </label>
+                </div>
+                <iframe id="portfolio-preview-3" class="w-full rounded-xl bg-black" title="Showcase reel 3 preview" style="display:none;aspect-ratio:9 / 16;border:0;max-height:420px;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+
+              <div style="margin-top: 20px;">
+                <button type="submit" class="neo-btn-primary w-full py-3 px-6 text-xs font-bold uppercase d-flex items-center justify-center gap-2" style="background:#c084fc;color:#000;">
+                  SAVE &amp; PUBLISH ALL REELS TO DISCOVER FEED <span class="material-symbols-outlined">rocket_launch</span>
+                </button>
+              </div>
+
+            </form>
+
+            <!-- COMPLETED CLIENT PROJECTS & PAST WORKS SECTION -->
+            <div class="mt-10" style="max-width:840px;">
+              <div class="d-flex justify-between items-center mb-4">
+                <div>
+                  <h3 class="font-bold text-white text-lg uppercase d-flex items-center gap-2" style="margin:0;">
+                    <span class="material-symbols-outlined text-purple-400">movie_edit</span>
+                    <span>COMPLETED CLIENT PROJECTS &amp; PAST WORKS</span>
+                  </h3>
+                  <p class="technical-data muted text-xs mt-1">Finished video edits automatically populate here and showcase on your Discover profile.</p>
+                </div>
+                <span class="status-badge status-acid text-xs font-mono font-bold">AUTO-SYNCED TO DISCOVER</span>
+              </div>
+
+              <div id="editor-past-works-list" class="space-y-3">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <nav class="mobile-bottom-nav">
+        <a class="mobile-nav-item" href="dashboard.html"><span class="material-symbols-outlined">space_dashboard</span><span>Dashboard</span></a>
+        <a class="mobile-nav-item" href="marketplace.html"><span class="material-symbols-outlined">storefront</span><span>Marketplace</span></a>
+        <a class="mobile-nav-item" href="projects.html"><span class="material-symbols-outlined">movie_edit</span><span>Projects</span></a>
+        <a class="mobile-nav-item active" href="portfolio.html"><span class="material-symbols-outlined">collections</span><span>Portfolio</span></a>
+        <a class="mobile-nav-item" href="profile.html"><span class="material-symbols-outlined">manage_accounts</span><span>Profile</span></a>
+      </nav>
+    </div>
+  </div>
+  <script type="module" src="/js/ui.js"></script>
+</body>
+</html>

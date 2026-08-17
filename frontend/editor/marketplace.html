@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CORE Z — Editor Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+
+</head>
+<body>
+  <div id="app">
+    <div class="dashboard-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <a class="sidebar-logo" href="../index.html">
+            <img src="/logo.svg" alt="Core Z Logo" style="width:30px;height:30px;filter:drop-shadow(0 0 8px rgba(192,132,252,0.5));" />
+            <span class="logo-text">CORE Z</span>
+          </a>
+          <button class="sidebar-close" id="sidebar-close" aria-label="Close menu">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <nav class="sidebar-nav">
+        <a class="sidebar-link " href="dashboard.html">
+          <span class="material-symbols-outlined">space_dashboard</span>
+          <span class="sidebar-link-label">Dashboard</span>
+        </a>
+        <a class="sidebar-link active" href="marketplace.html">
+          <span class="material-symbols-outlined">storefront</span>
+          <span class="sidebar-link-label">Marketplace</span>
+        </a>
+        <a class="sidebar-link " href="projects.html">
+          <span class="material-symbols-outlined">movie_edit</span>
+          <span class="sidebar-link-label">My Projects</span>
+        </a>
+        <a class="sidebar-link " href="portfolio.html">
+          <span class="material-symbols-outlined">collections</span>
+          <span class="sidebar-link-label">Portfolio</span>
+        </a>
+        <a class="sidebar-link " href="earnings.html">
+          <span class="material-symbols-outlined">payments</span>
+          <span class="sidebar-link-label">Earnings</span>
+        </a>
+        <a class="sidebar-link " href="profile.html">
+          <span class="material-symbols-outlined">manage_accounts</span>
+          <span class="sidebar-link-label">Profile</span>
+        </a>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-user">
+            <div class="sidebar-avatar">
+              <img src="../editor_portrait.png" alt="ALEX.MOV" />
+            </div>
+            <div class="sidebar-user-info">
+              <span class="sidebar-user-name">ALEX.MOV</span>
+              <span class="sidebar-user-role">Verified Editor</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:4px">
+            <button class="sidebar-logout" title="Log Out">
+              <span class="material-symbols-outlined">logout</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+      <div class="sidebar-overlay" id="sidebar-overlay"></div>
+      <div class="dashboard-main" id="dashboard-main">
+        <div class="dashboard-topbar">
+          <button class="topbar-menu-btn" id="topbar-menu-btn">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <div class="topbar-logo-mobile">
+            <img src="/logo.svg" alt="Core Z Logo" style="width:24px;height:24px;" />
+            <span class="logo-text" style="font-size:15px">CORE Z</span>
+          </div>
+          <div class="topbar-actions">
+            <button class="topbar-btn" title="Notifications">
+              <span class="material-symbols-outlined">notifications</span>
+              <span class="topbar-badge">2</span>
+            </button>
+            <button class="topbar-btn" title="Help">
+              <span class="material-symbols-outlined">help_outline</span>
+            </button>
+            <button class="topbar-btn sidebar-logout" title="Log Out" data-action="logout">
+              <span class="material-symbols-outlined" style="color:#ef4444">logout</span>
+            </button>
+          </div>
+        </div>
+        <div class="dashboard-content" id="dashboard-content">
+
+          <div class="marketplace-page" id="marketplace-container">
+            <div class="workspace-topbar">
+              <div>
+                <h1 class="workspace-greeting">PROJECT MARKETPLACE.</h1>
+                <p class="technical-data muted" style="margin-top:4px">Open briefs available for claim &amp; proposal submission</p>
+              </div>
+            </div>
+
+            <div class="marketplace-filters mb-4">
+              <div class="d-flex gap-2 mb-3">
+                <input type="text" id="market-search" class="form-input flex-1" placeholder="Search briefs by title, style tag, or 6 major categories..." />
+              </div>
+              <div class="filter-tabs d-flex gap-2 overflow-x-auto pb-1" style="scrollbar-width:none;">
+                <button class="filter-tab market-filter-btn active" data-filter="all">ALL (6 CATEGORIES)</button>
+                <button class="filter-tab market-filter-btn" data-filter="reels">⚡ REELS &amp; SHORTS</button>
+                <button class="filter-tab market-filter-btn" data-filter="events">🎉 EVENT &amp; FESTIVAL</button>
+                <button class="filter-tab market-filter-btn" data-filter="realestate">🏡 REAL ESTATE</button>
+                <button class="filter-tab market-filter-btn" data-filter="captions">💬 KINETIC CAPTIONS</button>
+                <button class="filter-tab market-filter-btn" data-filter="youtube">🍿 YOUTUBE &amp; VSL</button>
+                <button class="filter-tab market-filter-btn" data-filter="motion">🎨 MOTION GRAPHICS</button>
+              </div>
+            </div>
+
+            <div class="marketplace-grid d-flex flex-col gap-3" id="editor-marketplace-list">
+              <!-- Dynamically populated by store.js & ui.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Proposal Submission Modal -->
+      <div class="modal" id="proposal-modal">
+        <div class="modal-backdrop" data-close-modal></div>
+        <div class="modal-dialog">
+          <div class="modal-header">
+            <h3 class="headline-sm">SUBMIT PROPOSAL &amp; CLAIM BRIEF</h3>
+            <button class="toast-close" data-close-modal>&times;</button>
+          </div>
+          <form id="submit-proposal-form">
+            <div class="modal-body">
+              <p class="technical-data muted mb-3">Pitch your edit strategy to the client and Core Z Ops team.</p>
+              <div class="form-group mb-3">
+                <label class="form-label">YOUR PITCH &amp; EDITING APPROACH</label>
+                <textarea class="form-input" id="pitch-text" rows="4" placeholder="Mention your software, turnaround timeline, and past similar work..." required></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">ESTIMATED DELIVERY</label>
+                <input type="text" class="form-input" value="48 Hours" readonly />
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn-ghost" data-close-modal>CANCEL</button>
+              <button type="submit" class="btn-primary" style="background:var(--acid-lime);color:#000;">SUBMIT PROPOSAL <span class="material-symbols-outlined">bolt</span></button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <nav class="mobile-bottom-nav">
+        <a class="mobile-nav-item" href="dashboard.html"><span class="material-symbols-outlined">space_dashboard</span><span>Dashboard</span></a>
+        <a class="mobile-nav-item active" href="marketplace.html"><span class="material-symbols-outlined">storefront</span><span>Marketplace</span></a>
+        <a class="mobile-nav-item" href="projects.html"><span class="material-symbols-outlined">movie_edit</span><span>Projects</span></a>
+        <a class="mobile-nav-item" href="earnings.html"><span class="material-symbols-outlined">payments</span><span>Earnings</span></a>
+        <a class="mobile-nav-item" href="profile.html"><span class="material-symbols-outlined">manage_accounts</span><span>Profile</span></a>
+      </nav>
+    </div>
+  </div>
+  <script type="module" src="../js/ui.js"></script>
+</body>
+</html>

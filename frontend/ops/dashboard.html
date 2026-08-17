@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CORE Z — Ops Command Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .ops-nav-card {
+      background: rgba(18, 18, 22, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      backdrop-filter: blur(16px);
+      transition: all 0.3s ease;
+    }
+    .ops-nav-card:hover {
+      border-color: rgba(250, 204, 21, 0.4);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class="dashboard-shell">
+      
+      <!-- SIDEBAR NAVIGATION -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <a class="sidebar-logo d-flex items-center gap-3 text-decoration-none" href="../index.html">
+            <img src="/logo.svg" alt="Core Z Logo" style="width:30px;height:30px;filter:drop-shadow(0 0 10px rgba(250,204,21,0.6));" />
+            <span class="logo-text font-bold text-lg text-white">CORE Z OPS</span>
+          </a>
+          <button class="sidebar-close" id="sidebar-close" aria-label="Close menu">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <nav class="sidebar-nav">
+          <a class="sidebar-link active" href="dashboard.html">
+            <span class="material-symbols-outlined">space_dashboard</span>
+            <span class="sidebar-link-label">Command Center</span>
+          </a>
+          <a class="sidebar-link" href="matching.html">
+            <span class="material-symbols-outlined">psychology</span>
+            <span class="sidebar-link-label">Bid Engine</span>
+          </a>
+          <a class="sidebar-link" href="qa-gate.html">
+            <span class="material-symbols-outlined">verified</span>
+            <span class="sidebar-link-label">Draft QA Gate</span>
+          </a>
+          <a class="sidebar-link" href="payments.html">
+            <span class="material-symbols-outlined">receipt_long</span>
+            <span class="sidebar-link-label">Payment Proof Ops</span>
+          </a>
+          <a class="sidebar-link" href="payouts.html">
+            <span class="material-symbols-outlined">account_balance_wallet</span>
+            <span class="sidebar-link-label">Editor Payouts</span>
+          </a>
+          <a class="sidebar-link" href="moderation.html">
+            <span class="material-symbols-outlined">security</span>
+            <span class="sidebar-link-label">Moderation Audit</span>
+          </a>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-user">
+            <div class="sidebar-avatar">
+              <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#facc15,#a3e635);display:flex;align-items:center;justify-content:center">
+                <span class="material-symbols-outlined" style="font-size:20px;color:#000">shield</span>
+              </div>
+            </div>
+            <div class="sidebar-user-info">
+              <span class="sidebar-user-name">OPS COMMAND</span>
+              <span class="sidebar-user-role">Platform Admin</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+      <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+      <!-- MAIN CONTENT -->
+      <div class="dashboard-main" id="dashboard-main">
+        
+        <div class="dashboard-topbar">
+          <button class="topbar-menu-btn" id="topbar-menu-btn"><span class="material-symbols-outlined">menu</span></button>
+          <div class="topbar-logo-mobile d-flex items-center gap-2">
+            <img src="/logo.svg" alt="Core Z Logo" style="width:24px;height:24px;" />
+            <span class="logo-text font-bold text-sm text-white">CORE Z OPS</span>
+          </div>
+          <div class="topbar-actions">
+            <span class="status-badge text-xs font-mono font-bold px-3 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">🟢 OPS ONLINE</span>
+          </div>
+        </div>
+
+        <div class="dashboard-content" id="dashboard-content">
+          <div class="workspace">
+            
+            <div class="workspace-topbar d-flex justify-between items-start flex-wrap gap-4 mb-6">
+              <div>
+                <div class="label-caps font-mono font-bold text-amber-400 text-xs tracking-wider mb-1">🛡️ OPS COMMAND CENTER</div>
+                <h1 class="workspace-greeting font-bold text-3xl text-white">SYSTEM OVERVIEW.</h1>
+                <p class="technical-data muted text-xs mt-1">Real-time marketplace control &amp; operations hub</p>
+              </div>
+              <button class="neo-btn-primary py-2.5 px-4 text-xs font-bold" id="ops-refresh-btn" style="background:#facc15;color:#000;">
+                <span class="material-symbols-outlined text-sm">refresh</span> SYNC STATE
+              </button>
+            </div>
+
+            <!-- STATS TILES -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+              <div class="neo-glass-card p-5 rounded-2xl border border-amber-500/30 d-flex items-center gap-4">
+                <span class="material-symbols-outlined text-amber-400 text-3xl">monitoring</span>
+                <div>
+                  <div class="stat-num text-2xl font-black text-white font-mono" id="ops-gmv-stat">LOADING...</div>
+                  <div class="stat-label text-[11px] font-bold text-zinc-400 uppercase">TOTAL GMV</div>
+                </div>
+              </div>
+              <div class="neo-glass-card p-5 rounded-2xl border border-lime-400/30 d-flex items-center gap-4">
+                <span class="material-symbols-outlined acid-text text-3xl">payments</span>
+                <div>
+                  <div class="stat-num text-2xl font-black text-white font-mono" id="ops-net-stat">LOADING...</div>
+                  <div class="stat-label text-[11px] font-bold text-zinc-400 uppercase">NET MARGIN (₹ INR)</div>
+                </div>
+              </div>
+              <div class="neo-glass-card p-5 rounded-2xl border border-emerald-500/30 d-flex items-center gap-4">
+                <span class="material-symbols-outlined text-emerald-400 text-3xl">lock_clock</span>
+                <div>
+                  <div class="stat-num text-2xl font-black text-white font-mono" id="ops-escrow-stat">LOADING...</div>
+                  <div class="stat-label text-[11px] font-bold text-zinc-400 uppercase">ESCROW SECURED</div>
+                </div>
+              </div>
+              <div class="neo-glass-card p-5 rounded-2xl border border-purple-500/30 d-flex items-center gap-4">
+                <span class="material-symbols-outlined text-purple-400 text-3xl">movie_edit</span>
+                <div>
+                  <div class="stat-num text-2xl font-black text-white font-mono" id="ops-active-count">-</div>
+                  <div class="stat-label text-[11px] font-bold text-zinc-400 uppercase">ACTIVE BRIEFS</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- DEDICATED MODULE ACCESS GRID -->
+            <div class="label-caps font-mono font-bold text-zinc-400 text-xs tracking-wider mb-4">OPS CONTROL MODULES:</div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+              
+              <!-- Module 1: Bid Engine -->
+              <a href="matching.html" class="ops-nav-card p-6 no-underline d-flex justify-between items-center group">
+                <div>
+                  <div class="d-flex items-center gap-2 mb-2">
+                    <span class="material-symbols-outlined text-amber-400 text-2xl">psychology</span>
+                    <h3 class="font-bold text-white text-lg group-hover:text-amber-400 transition-colors" style="margin:0;">EDITOR BID ENGINE</h3>
+                  </div>
+                  <p class="technical-data muted text-xs" style="margin:0;">Algorithm 2 weighted bid scoring &amp; 1-tap editor assignment engine.</p>
+                </div>
+                <span class="status-badge text-xs font-mono font-bold px-3 py-1.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">OPEN ↗</span>
+              </a>
+
+              <!-- Module 2: Draft QA Gate -->
+              <a href="qa-gate.html" class="ops-nav-card p-6 no-underline d-flex justify-between items-center group">
+                <div>
+                  <div class="d-flex items-center gap-2 mb-2">
+                    <span class="material-symbols-outlined text-amber-400 text-2xl">verified</span>
+                    <h3 class="font-bold text-white text-lg group-hover:text-amber-400 transition-colors" style="margin:0;">DRAFT QA QUALITY GATE</h3>
+                  </div>
+                  <p class="technical-data muted text-xs" style="margin:0;">Review editor watermarked drafts &amp; verify watermark before client access.</p>
+                </div>
+                <span class="status-badge text-xs font-mono font-bold px-3 py-1.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40" id="qa-pending-badge">LOADING...</span>
+              </a>
+
+              <!-- Module 3: Payment Proof -->
+              <a href="payments.html" class="ops-nav-card p-6 no-underline d-flex justify-between items-center group">
+                <div>
+                  <div class="d-flex items-center gap-2 mb-2">
+                    <span class="material-symbols-outlined text-emerald-400 text-2xl">receipt_long</span>
+                    <h3 class="font-bold text-white text-lg group-hover:text-emerald-400 transition-colors" style="margin:0;">PAYMENT PROOF OPS</h3>
+                  </div>
+                  <p class="technical-data muted text-xs" style="margin:0;">Verify client transaction receipts &amp; unlock clean 4K Master Drive links.</p>
+                </div>
+                <span class="status-badge text-xs font-mono font-bold px-3 py-1.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/40" id="payments-pending-badge">LOADING...</span>
+              </a>
+
+              <!-- Module 4: Moderation Audit -->
+              <a href="moderation.html" class="ops-nav-card p-6 no-underline d-flex justify-between items-center group">
+                <div>
+                  <div class="d-flex items-center gap-2 mb-2">
+                    <span class="material-symbols-outlined text-purple-400 text-2xl">security</span>
+                    <h3 class="font-bold text-white text-lg group-hover:text-purple-400 transition-colors" style="margin:0;">SECURITY &amp; MODERATION AUDIT</h3>
+                  </div>
+                  <p class="technical-data muted text-xs" style="margin:0;">Real-time Regex interception logs for off-platform contact &amp; payment attempts.</p>
+                </div>
+                <span class="status-badge text-xs font-mono font-bold px-3 py-1.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/40">AUDIT LOGS ↗</span>
+              </a>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <script type="module" src="../js/ui.js"></script>
+</body>
+</html>

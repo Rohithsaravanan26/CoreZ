@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CORE Z — New Project Brief</title>
+  <meta name="description" content="Create a new video editing project brief. Matched automatically with elite video editors." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="dashboard-shell">
+      
+      <!-- CLIENT SIDEBAR NAVIGATION -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <a class="sidebar-logo d-flex items-center gap-3 text-decoration-none" href="../index.html">
+            <img src="/logo.svg" alt="Core Z Logo" style="width:30px;height:30px;filter:drop-shadow(0 0 10px rgba(203,243,0,0.5));" />
+            <span class="logo-text font-bold text-lg text-white">CORE Z</span>
+          </a>
+          <button class="sidebar-close" id="sidebar-close" aria-label="Close menu">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <nav class="sidebar-nav">
+          <a class="sidebar-link" href="dashboard.html">
+            <span class="material-symbols-outlined">space_dashboard</span>
+            <span class="sidebar-link-label">Workspace</span>
+          </a>
+          <a class="sidebar-link" href="projects.html">
+            <span class="material-symbols-outlined">folder_open</span>
+            <span class="sidebar-link-label">Projects</span>
+          </a>
+          <a class="sidebar-link active" href="project-new.html">
+            <span class="material-symbols-outlined">add_circle</span>
+            <span class="sidebar-link-label">New Project</span>
+          </a>
+          <a class="sidebar-link" href="discover.html">
+            <span class="material-symbols-outlined">search</span>
+            <span class="sidebar-link-label">Discover</span>
+          </a>
+          <a class="sidebar-link" href="billing.html">
+            <span class="material-symbols-outlined">account_balance_wallet</span>
+            <span class="sidebar-link-label">Billing</span>
+          </a>
+          <a class="sidebar-link" href="profile.html">
+            <span class="material-symbols-outlined">manage_accounts</span>
+            <span class="sidebar-link-label">Profile</span>
+          </a>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-user">
+            <div class="sidebar-avatar">
+              <img src="../editor_portrait.png" alt="User Avatar" />
+            </div>
+            <div class="sidebar-user-info">
+              <span class="sidebar-user-name" data-render="user-name">Brand Client</span>
+              <span class="sidebar-user-role">Creator Workspace</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:4px">
+            <button class="sidebar-logout" title="Log Out" data-action="logout">
+              <span class="material-symbols-outlined">logout</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+      <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+      <!-- MAIN CONTENT AREA -->
+      <div class="dashboard-main" id="dashboard-main">
+        
+        <!-- Sticky Topbar -->
+        <div class="dashboard-topbar">
+          <button class="topbar-menu-btn" id="topbar-menu-btn">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <div class="topbar-logo-mobile d-flex items-center gap-2">
+            <img src="/logo.svg" alt="Core Z Logo" style="width:24px;height:24px;" />
+            <span class="logo-text font-bold text-sm text-white">CORE Z</span>
+          </div>
+          <div class="topbar-actions">
+            <button class="topbar-btn sidebar-logout" title="Log Out" data-action="logout">
+              <span class="material-symbols-outlined" style="color:#ef4444">logout</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- CENTERED SINGLE-CARD BRIEF WIZARD -->
+        <div class="dashboard-content" id="dashboard-content" style="max-width: 760px; margin: 0 auto; padding: 24px 16px;">
+          
+          <div class="neo-glass-card p-6 md:p-8 rounded-2xl border border-zinc-800" style="max-width: 720px; margin: 0 auto;">
+            
+            <!-- Form Header -->
+            <div class="mb-6 border-b border-zinc-800 pb-4">
+              <h1 class="font-bold text-white text-2xl font-mono uppercase tracking-tight" style="margin:0;">CREATE NEW BRIEF</h1>
+              <p class="technical-data muted text-xs mt-1">4-step guided setup. Core Z algorithms match your project in 24 hrs.</p>
+            </div>
+
+            <!-- Step Progress Indicator Bar -->
+            <div class="mb-6 p-4 rounded-xl bg-zinc-900/80 border border-zinc-800">
+              <div class="d-flex justify-between items-center mb-2">
+                <span class="label-caps acid-text font-bold text-xs" id="wizard-step-label">STEP 1 OF 4 — PROJECT BASICS</span>
+                <span class="technical-data muted text-xs">AUTO-MATCH ACTIVE</span>
+              </div>
+              <div class="wizard-progress-bar" style="height:6px;background:rgba(255,255,255,0.08);border-radius:999px;overflow:hidden;">
+                <div class="wizard-progress-fill" id="wizard-progress-fill" style="width: 25%;height:100%;background:var(--acid-lime);transition:width 0.3s ease;"></div>
+              </div>
+            </div>
+
+            <!-- Main Brief Form Wizard -->
+            <form id="project-brief-wizard">
+              
+              <!-- STEP 1: Basic Info & Quick Presets -->
+              <div class="wizard-step step-1 active">
+                <h3 class="headline-sm mb-1 font-bold text-white">1. PROJECT BASICS</h3>
+                <p class="technical-data muted mb-4 text-xs">Define your project title and content category.</p>
+
+                <!-- 1-Tap Quick Presets integrated in Step 1 -->
+                <div class="p-3 mb-5 rounded-xl bg-zinc-900/60 border border-zinc-800">
+                  <div class="d-flex justify-between items-center mb-2">
+                    <span class="form-label-unified" style="margin:0;color:var(--acid-lime);">⚡ 1-TAP QUICK PRESETS</span>
+                    <span class="text-xs muted">AUTO-FILL PRESET</span>
+                  </div>
+                  <div class="d-flex gap-2 overflow-x-auto pb-1" id="brief-presets-container">
+                    <button type="button" class="calc-pill active" data-preset="reel">⚡ 30s Trendy Reel ($50 USD)</button>
+                    <button type="button" class="calc-pill" data-preset="event">🎉 Event Recap ($75 USD)</button>
+                    <button type="button" class="calc-pill" data-preset="realestate">🏡 Real Estate Tour ($65 USD)</button>
+                    <button type="button" class="calc-pill" data-preset="captions">💬 Kinetic Captions ($45 USD)</button>
+                  </div>
+                </div>
+                
+                <div class="form-group mb-4">
+                  <label class="form-label-unified">PROJECT TITLE</label>
+                  <input class="form-input-unified" name="project_title" id="brief-project-name" type="text" placeholder="e.g. Summer Festival Campaign Reels" required />
+                </div>
+                
+                <div class="form-group mb-4">
+                  <label class="form-label-unified">CONTENT CATEGORY (6 MAJOR CATEGORIES)</label>
+                  <select class="form-select-unified" name="category" id="brief-category-select">
+                    <!-- Populated dynamically by UI Controller based on client profile currency -->
+                  </select>
+                </div>
+
+                <div class="form-group mb-4">
+                  <label class="form-label-unified">TARGET VIDEO DURATION / SCOPE</label>
+                  <select class="form-select-unified" id="brief-duration-select">
+                    <option value="short" data-mult="1.0" selected>Short Cut (Up to 30 Seconds)</option>
+                    <option value="medium" data-mult="1.25">Medium Cut (30s – 60s) [+25%]</option>
+                    <option value="long" data-mult="1.6">Extended Cut (60s – 3 mins) [+60%]</option>
+                  </select>
+                </div>
+
+                <div class="form-group mb-2">
+                  <label class="form-label-unified">TARGET ASPECT RATIO</label>
+                  <select class="form-select-unified" id="brief-aspect-ratio">
+                    <option value="9:16">9:16 (Vertical Reels / Shorts)</option>
+                    <option value="16:9">16:9 (Horizontal Widescreen)</option>
+                    <option value="1:1">1:1 (Square Feed)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- STEP 2: Raw Footage & Guidelines -->
+              <div class="wizard-step step-2">
+                <h3 class="headline-sm mb-1 font-bold text-white">2. FOOTAGE &amp; CREATIVE BRIEF</h3>
+                <p class="technical-data muted mb-4 text-xs">Provide raw assets link and edit instructions.</p>
+
+                <div class="form-group mb-4">
+                  <label class="form-label-unified">RAW FOOTAGE LINK (GOOGLE DRIVE / DROPBOX / FRAME.IO)</label>
+                  <input class="form-input-unified" name="footage_url" type="url" placeholder="https://drive.google.com/drive/folders/..." />
+                </div>
+
+                <div class="form-group mb-2">
+                  <label class="form-label-unified">EDITING INSTRUCTIONS &amp; STYLE NOTES</label>
+                  <textarea class="form-textarea-unified" id="brief-project-desc" name="guidelines" rows="4" placeholder="Mention preferred pacing, kinetic caption style, background music vibe, color grading requirements..."></textarea>
+                </div>
+              </div>
+
+              <!-- STEP 3: Delivery Speed & Automated Fixed Budget -->
+              <div class="wizard-step step-3">
+                <h3 class="headline-sm mb-1 font-bold text-white">3. TURNAROUND &amp; AUTOMATED FIXED BUDGET</h3>
+                <p class="technical-data muted mb-4 text-xs">Select your turnaround deadline. Core Z algorithm fixes guaranteed budget automatically.</p>
+
+                <div class="form-group mb-5">
+                  <label class="form-label-unified">DELIVERY SPEED (SLA)</label>
+                  <select class="form-select-unified" name="turnaround" id="brief-sla-select">
+                    <option value="Standard (48 hrs)" data-mult="1.0" selected>Standard Speed (48 Hours) [Base Rate]</option>
+                    <option value="Express (24 hrs)" data-mult="1.25">Express Speed (24 Hours) [+25% Speed SLA]</option>
+                    <option value="Rush (12 hrs)" data-mult="1.50">Ultra Rush (12 Hours) [+50% Speed SLA]</option>
+                  </select>
+                </div>
+
+                <!-- AUTOMATED FIXED BUDGET DISPLAY CARD -->
+                <div class="p-5 rounded-xl bg-zinc-900/90 border border-zinc-800 space-y-3 mb-4">
+                  <div class="d-flex justify-between items-center text-xs">
+                    <span class="text-zinc-400 font-mono uppercase">Category Base Rate:</span>
+                    <span class="text-white font-mono font-bold" id="calc-base-display">$75 USD</span>
+                  </div>
+                  <div class="d-flex justify-between items-center text-xs border-b border-zinc-800 pb-3">
+                    <span class="text-zinc-400 font-mono uppercase">Scope &amp; SLA Multipliers:</span>
+                    <span class="text-amber-400 font-mono" id="calc-mult-display">1.0x (Standard)</span>
+                  </div>
+                  <div class="d-flex justify-between items-center pt-1">
+                    <div>
+                      <span class="text-xs text-zinc-400 block uppercase font-mono font-bold">GUARANTEED FIXED BUDGET</span>
+                      <span class="text-[10px] text-emerald-400">100% Protected via Core Z Safe Payment</span>
+                    </div>
+                    <input type="hidden" name="budget_usd" id="brief-budget-hidden" value="75" />
+                    <strong class="acid-text font-mono font-bold text-2xl" id="wizard-budget-val">$75 USD</strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- STEP 4: Review & Final Submission -->
+              <div class="wizard-step step-4">
+                <h3 class="headline-sm mb-1 font-bold text-white">4. REVIEW BRIEF &amp; MATCH EDITOR</h3>
+                <p class="technical-data muted mb-4 text-xs">Review summary before submitting to Core Z matching network.</p>
+                
+                <div id="wizard-summary" class="p-4 rounded-xl bg-zinc-900/80 border border-zinc-800 text-xs mb-4">
+                  <!-- Populated dynamically by UI script -->
+                </div>
+              </div>
+
+              <!-- Action Controls Bar -->
+              <div class="d-flex justify-between items-center mt-6 border-t border-zinc-800 pt-4" style="gap:12px;">
+                <button type="button" class="neo-btn-outline py-3 px-5 text-xs font-bold" id="wizard-prev-btn" style="display:none;flex:1;max-width:140px;justify-content:center;">← BACK</button>
+                <button type="button" class="neo-btn-primary py-3 px-6 text-xs font-bold" id="wizard-next-btn" style="flex:2;max-width:200px;justify-content:center;">NEXT STEP →</button>
+                <button type="submit" class="neo-btn-primary py-3 px-6 text-xs font-bold" id="wizard-submit-btn" style="display:none;flex:2;max-width:280px;justify-content:center;">
+                  SUBMIT BRIEF &amp; MATCH <span class="material-symbols-outlined" style="font-size:18px">bolt</span>
+                </button>
+              </div>
+
+            </form>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- MOBILE BOTTOM NAVIGATION DOCK -->
+      <nav class="mobile-bottom-nav">
+        <a class="mobile-nav-item" href="dashboard.html"><span class="material-symbols-outlined">space_dashboard</span><span>Workspace</span></a>
+        <a class="mobile-nav-item" href="projects.html"><span class="material-symbols-outlined">folder_open</span><span>Projects</span></a>
+        <a class="mobile-nav-item" href="discover.html"><span class="material-symbols-outlined">search</span><span>Discover</span></a>
+        <a class="mobile-nav-item" href="billing.html"><span class="material-symbols-outlined">account_balance_wallet</span><span>Billing</span></a>
+        <a class="mobile-nav-item" href="profile.html"><span class="material-symbols-outlined">manage_accounts</span><span>Profile</span></a>
+      </nav>
+
+    </div>
+  </div>
+  <script type="module" src="../js/ui.js"></script>
+</body>
+</html>

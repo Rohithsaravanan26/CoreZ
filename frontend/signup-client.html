@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CORE Z — Client Onboarding</title>
+  <meta name="description" content="Create your Core Z client account. Customize your video requirements." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="onboarding-shell">
+      <div class="onboarding-sidebar neo-glass-card">
+        <a href="index.html" class="auth-logo d-flex items-center gap-3 mb-auto text-decoration-none">
+          <img src="assets/logo.svg" alt="Core Z Logo" style="width:34px;height:34px;filter:drop-shadow(0 0 10px rgba(203,243,0,0.5));" />
+          <span class="logo-text font-bold text-xl text-white">CORE Z</span>
+        </a>
+        <div class="onboarding-steps-list my-auto" id="client-steps-indicator">
+          <div class="onboarding-step-item active" data-step-idx="1">
+            <div class="onboarding-step-dot">1</div>
+            <span class="onboarding-step-label">Account &amp; Brand</span>
+          </div>
+          <div class="onboarding-step-item pending" data-step-idx="2">
+            <div class="onboarding-step-dot">2</div>
+            <span class="onboarding-step-label">Content Field</span>
+          </div>
+          <div class="onboarding-step-item pending" data-step-idx="3">
+            <div class="onboarding-step-dot">3</div>
+            <span class="onboarding-step-label">Brand Assets &amp; Logo</span>
+          </div>
+        </div>
+        <div class="onboarding-sidebar-footer">
+          <div class="onboarding-progress-bar"><div class="onboarding-progress-fill" id="client-progress-fill" style="width:33%"></div></div>
+          <span class="label-caps muted text-xs mt-2 d-block" id="client-step-label">STEP 1 OF 3</span>
+        </div>
+      </div>
+      <div class="onboarding-main">
+        <div class="onboarding-content neo-glass-card p-8" style="max-width:680px;margin:0 auto;">
+          
+          <form id="client-signup-flow" novalidate>
+            <!-- STEP 1: Account Credentials & Brand Info -->
+            <div class="client-signup-step active" data-step="1">
+              <div class="onboarding-header mb-6">
+                <h2 class="onboarding-title font-bold text-2xl text-white">CREATE CLIENT ACCOUNT</h2>
+                <p class="technical-data muted text-xs mt-1">Get paired with top 1% video editors in 24 hours.</p>
+              </div>
+              <div class="form-group mb-4">
+                <label class="form-label-unified">FULL NAME</label>
+                <input type="text" name="full_name" class="form-input-unified" placeholder="e.g. Alex Morgan" required />
+              </div>
+              <div class="form-group mb-4">
+                <label class="form-label-unified">WORK EMAIL</label>
+                <input type="email" name="email" class="form-input-unified" placeholder="name@company.com" required />
+              </div>
+              <div class="form-group mb-4">
+                <label class="form-label-unified">PASSWORD</label>
+                <input type="password" name="password" class="form-input-unified" placeholder="••••••••" required />
+              </div>
+              <div class="form-group mb-4">
+                <label class="form-label-unified">COMPANY / BRAND NAME</label>
+                <input type="text" name="company" class="form-input-unified" placeholder="e.g. Apex Media or Personal Brand" />
+              </div>
+              <div class="form-group mb-4">
+                <label class="form-label-unified">COUNTRY &amp; DISPLAY CURRENCY</label>
+                <select name="currency_code" class="form-select-unified">
+                  <option value="USD">🇺🇸 United States (USD $)</option>
+                  <option value="EUR">🇪🇺 Europe (EUR €)</option>
+                  <option value="GBP">🇬🇧 United Kingdom (GBP £)</option>
+                  <option value="INR">🇮🇳 India (INR ₹)</option>
+                  <option value="AUD">🇦🇺 Australia (AUD $)</option>
+                  <option value="CAD">🇨🇦 Canada (CAD $)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- STEP 2: 6 Core Content Category Selection -->
+            <div class="client-signup-step" data-step="2" style="display:none;">
+              <div class="onboarding-header mb-6">
+                <h2 class="onboarding-title font-bold text-2xl text-white">SELECT CONTENT REQUIREMENT</h2>
+                <p class="technical-data muted text-xs mt-1">Your Discover feed will be customized specifically for this category.</p>
+              </div>
+              <input type="hidden" name="selected_category" id="client-selected-cat" value="events" />
+              <div class="tile-grid grid grid-cols-2 md:grid-cols-3 gap-4" id="client-cat-tiles">
+                <div class="tile selected p-4 rounded-xl bg-zinc-900 border border-acid-lime cursor-pointer text-center hover:border-acid-lime transition-all" data-cat="events">
+                  <span class="text-3xl mb-2 block">🎉</span>
+                  <span class="tile-label text-sm font-bold text-white block">Event Edits</span>
+                  <span class="text-[10px] text-zinc-400">Concerts &amp; After-movies</span>
+                </div>
+                <div class="tile p-4 rounded-xl bg-zinc-900 border border-zinc-800 cursor-pointer text-center hover:border-acid-lime transition-all" data-cat="realestate">
+                  <span class="text-3xl mb-2 block">🏡</span>
+                  <span class="tile-label text-sm font-bold text-white block">Real Estate</span>
+                  <span class="text-[10px] text-zinc-400">Property &amp; Drone Tours</span>
+                </div>
+                <div class="tile p-4 rounded-xl bg-zinc-900 border border-zinc-800 cursor-pointer text-center hover:border-acid-lime transition-all" data-cat="captions">
+                  <span class="text-3xl mb-2 block">💬</span>
+                  <span class="tile-label text-sm font-bold text-white block">Caption Edits</span>
+                  <span class="text-[10px] text-zinc-400">Hormozi Kinetic Captions</span>
+                </div>
+                <div class="tile p-4 rounded-xl bg-zinc-900 border border-zinc-800 cursor-pointer text-center hover:border-acid-lime transition-all" data-cat="reels">
+                  <span class="text-3xl mb-2 block">⚡</span>
+                  <span class="tile-label text-sm font-bold text-white block">Trendy Reels</span>
+                  <span class="text-[10px] text-zinc-400">High-Retention Shorts</span>
+                </div>
+                <div class="tile p-4 rounded-xl bg-zinc-900 border border-zinc-800 cursor-pointer text-center hover:border-acid-lime transition-all" data-cat="wedding">
+                  <span class="text-3xl mb-2 block">💍</span>
+                  <span class="tile-label text-sm font-bold text-white block">College &amp; Wedding</span>
+                  <span class="text-[10px] text-zinc-400">Highlights &amp; Fest Reels</span>
+                </div>
+                <div class="tile p-4 rounded-xl bg-zinc-900 border border-zinc-800 cursor-pointer text-center hover:border-acid-lime transition-all" data-cat="decor">
+                  <span class="text-3xl mb-2 block">🌸</span>
+                  <span class="tile-label text-sm font-bold text-white block">Event Decor</span>
+                  <span class="text-[10px] text-zinc-400">Venue Decor Reveals</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 3: Brand Assets & Logo Upload -->
+            <div class="client-signup-step" data-step="3" style="display:none;">
+              <div class="onboarding-header mb-6">
+                <h2 class="onboarding-title font-bold text-2xl text-white">BRAND ASSETS &amp; LOGO</h2>
+                <p class="technical-data muted text-xs mt-1">Upload your brand logo and optional color guidelines to automate editor briefs.</p>
+              </div>
+
+              <!-- Brand Logo Upload Field -->
+              <div class="form-group mb-5">
+                <label class="form-label-unified">UPLOAD BRAND LOGO (PNG / SVG / JPG)</label>
+                <div class="d-flex gap-2 items-center">
+                  <input type="file" accept="image/png,image/jpeg,image/svg+xml" id="brand-logo-file" class="hidden" />
+                  <label for="brand-logo-file" class="form-input-unified d-flex items-center gap-2 cursor-pointer text-zinc-400" style="flex:1;">
+                    <span class="material-symbols-outlined acid-text">upload_file</span>
+                    <span id="brand-logo-name">Click to choose brand logo file (PNG / SVG)...</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Optional Brand Color Field -->
+              <div class="form-group mb-5">
+                <label class="form-label-unified">PRIMARY BRAND COLOR (HEX) <span class="text-zinc-500 font-normal">(OPTIONAL)</span></label>
+                <input type="text" name="brand_color" class="form-input-unified" placeholder="e.g. #CBF300 or #000000" />
+              </div>
+            </div>
+
+            <div class="onboarding-footer d-flex justify-between items-center mt-8 pt-4 border-t border-zinc-800">
+              <button type="button" class="neo-btn-outline" id="client-prev-btn" style="max-width:140px;padding:12px;display:none;">← BACK</button>
+              <button type="button" class="neo-btn-primary" id="client-next-btn" style="max-width:240px;padding:12px;margin-left:auto;">NEXT STEP <span class="material-symbols-outlined">arrow_forward</span></button>
+              <button type="submit" class="neo-btn-primary" id="client-submit-btn" style="max-width:260px;padding:12px;display:none;margin-left:auto;">ENTER WORKSPACE <span class="material-symbols-outlined">rocket_launch</span></button>
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/js/ui.js"></script>
+</body>
+</html>

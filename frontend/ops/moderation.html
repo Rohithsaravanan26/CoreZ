@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CORE Z — Moderation Audit Log</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="dashboard-shell">
+      
+      <!-- SIDEBAR NAVIGATION -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <a class="sidebar-logo d-flex items-center gap-3 text-decoration-none" href="../index.html">
+            <img src="/logo.svg" alt="Core Z Logo" style="width:30px;height:30px;filter:drop-shadow(0 0 10px rgba(250,204,21,0.6));" />
+            <span class="logo-text font-bold text-lg text-white">CORE Z OPS</span>
+          </a>
+          <button class="sidebar-close" id="sidebar-close" aria-label="Close menu">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <nav class="sidebar-nav">
+          <a class="sidebar-link" href="dashboard.html">
+            <span class="material-symbols-outlined">space_dashboard</span>
+            <span class="sidebar-link-label">Command Center</span>
+          </a>
+          <a class="sidebar-link" href="matching.html">
+            <span class="material-symbols-outlined">psychology</span>
+            <span class="sidebar-link-label">Bid Engine</span>
+          </a>
+          <a class="sidebar-link" href="qa-gate.html">
+            <span class="material-symbols-outlined">verified</span>
+            <span class="sidebar-link-label">Draft QA Gate</span>
+          </a>
+          <a class="sidebar-link" href="payments.html">
+            <span class="material-symbols-outlined">receipt_long</span>
+            <span class="sidebar-link-label">Payment Proof Ops</span>
+          </a>
+          <a class="sidebar-link" href="payouts.html">
+            <span class="material-symbols-outlined">account_balance_wallet</span>
+            <span class="sidebar-link-label">Editor Payouts</span>
+          </a>
+          <a class="sidebar-link active" href="moderation.html">
+            <span class="material-symbols-outlined">security</span>
+            <span class="sidebar-link-label">Moderation Audit</span>
+          </a>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-user">
+            <div class="sidebar-avatar">
+              <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#facc15,#a3e635);display:flex;align-items:center;justify-content:center">
+                <span class="material-symbols-outlined" style="font-size:20px;color:#000">shield</span>
+              </div>
+            </div>
+            <div class="sidebar-user-info">
+              <span class="sidebar-user-name">OPS COMMAND</span>
+              <span class="sidebar-user-role">Platform Admin</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+      <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+      <!-- MAIN CONTENT -->
+      <div class="dashboard-main" id="dashboard-main">
+        
+        <div class="dashboard-topbar">
+          <button class="topbar-menu-btn" id="topbar-menu-btn"><span class="material-symbols-outlined">menu</span></button>
+          <div class="topbar-logo-mobile d-flex items-center gap-2">
+            <img src="/logo.svg" alt="Core Z Logo" style="width:24px;height:24px;" />
+            <span class="logo-text font-bold text-sm text-white">CORE Z OPS</span>
+          </div>
+          <div class="topbar-actions">
+            <span class="status-badge text-xs font-mono font-bold px-3 py-1 rounded bg-purple-500/20 text-purple-300 border border-purple-500/40">🟢 ALGORITHM 5 ACTIVE</span>
+          </div>
+        </div>
+
+        <div class="dashboard-content" id="dashboard-content">
+          <div class="workspace">
+            
+            <div class="workspace-topbar d-flex justify-between items-start flex-wrap gap-4 mb-6">
+              <div>
+                <a href="dashboard.html" class="label-caps muted font-bold text-xs no-underline hover:text-white transition-colors">← BACK TO OPS COMMAND</a>
+                <h1 class="workspace-greeting font-bold text-2xl text-white mt-2">SECURITY &amp; OFF-PLATFORM MODERATION AUDIT.</h1>
+                <p class="technical-data muted text-xs mt-1">Algorithm 5 automated Regex interception audit log for phone numbers, emails &amp; external payment links</p>
+              </div>
+            </div>
+
+            <!-- MODERATION CONTENT PANEL -->
+            <div class="neo-glass-card p-6 mb-8 border border-zinc-800 rounded-2xl">
+              <div class="d-flex justify-between items-center mb-4 pb-3 border-b border-zinc-800">
+                <h3 class="section-block-title font-bold text-white text-lg d-flex items-center gap-2" style="margin:0;">
+                  <span class="material-symbols-outlined text-purple-400">security</span>
+                  <span>INTERCEPTED CHAT MESSAGES LOG</span>
+                </h3>
+                <span class="status-badge text-xs font-mono font-bold px-3 py-1 rounded bg-zinc-500/20 text-zinc-300 border border-zinc-500/40" id="ops-moderation-badge">0 INTERCEPTIONS</span>
+              </div>
+
+              <div class="space-y-3" id="ops-moderation-container">
+                <div class="p-8 rounded-xl bg-black/50 border border-zinc-800/50 d-flex flex-col items-center justify-center text-center">
+                  <span class="material-symbols-outlined text-4xl text-zinc-600 mb-2">security</span>
+                  <div style="font-size:14px;font-weight:700;color:#3f3f46;margin-bottom:8px;">ALL CLEAR — NO MODERATION FLAGS</div>
+                  <div style="color:#52525b; font-size: 12px; max-width: 300px;">The system is actively scanning all chat messages. Any blocked contact attempts will appear here.</div>
+                </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <script type="module" src="../js/ui.js"></script>
+</body>
+</html>

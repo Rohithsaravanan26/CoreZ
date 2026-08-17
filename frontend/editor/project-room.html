@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CORE Z — Editor Workspace Room</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="dashboard-shell">
+      
+      <!-- SIDEBAR NAVIGATION -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <a class="sidebar-logo d-flex items-center gap-3 text-decoration-none" href="../index.html">
+            <img src="/logo.svg" alt="Core Z Logo" style="width:30px;height:30px;filter:drop-shadow(0 0 10px rgba(203,243,0,0.5));" />
+            <span class="logo-text font-bold text-lg text-white">CORE Z</span>
+          </a>
+          <button class="sidebar-close" id="sidebar-close" aria-label="Close menu">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <nav class="sidebar-nav">
+          <a class="sidebar-link" href="dashboard.html">
+            <span class="material-symbols-outlined">space_dashboard</span>
+            <span class="sidebar-link-label">Dashboard</span>
+          </a>
+          <a class="sidebar-link" href="marketplace.html">
+            <span class="material-symbols-outlined">storefront</span>
+            <span class="sidebar-link-label">Marketplace</span>
+          </a>
+          <a class="sidebar-link active" href="projects.html">
+            <span class="material-symbols-outlined">movie_edit</span>
+            <span class="sidebar-link-label">My Projects</span>
+          </a>
+          <a class="sidebar-link" href="portfolio.html">
+            <span class="material-symbols-outlined">collections</span>
+            <span class="sidebar-link-label">Portfolio</span>
+          </a>
+          <a class="sidebar-link" href="earnings.html">
+            <span class="material-symbols-outlined">payments</span>
+            <span class="sidebar-link-label">Earnings</span>
+          </a>
+          <a class="sidebar-link" href="profile.html">
+            <span class="material-symbols-outlined">manage_accounts</span>
+            <span class="sidebar-link-label">Profile</span>
+          </a>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-user">
+            <div class="sidebar-avatar">
+              <span class="material-symbols-outlined text-white text-lg">movie_edit</span>
+            </div>
+            <div class="sidebar-user-info">
+              <span class="sidebar-user-name" data-render="user-name">ALEX.MOV</span>
+              <span class="sidebar-user-role">Verified Editor</span>
+            </div>
+          </div>
+          <button class="sidebar-logout" title="Log Out">
+            <span class="material-symbols-outlined">logout</span>
+          </button>
+        </div>
+      </aside>
+      <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+      <!-- MAIN DASHBOARD CONTENT -->
+      <div class="dashboard-main" id="dashboard-main">
+        
+        <!-- TOPBAR -->
+        <div class="dashboard-topbar">
+          <button class="topbar-menu-btn" id="topbar-menu-btn">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <div class="topbar-logo-mobile d-flex items-center gap-2">
+            <img src="/logo.svg" alt="Core Z Logo" style="width:24px;height:24px;" />
+            <span class="logo-text font-bold text-sm text-white">CORE Z</span>
+          </div>
+          <div class="topbar-actions">
+            <button class="topbar-btn" title="Notifications">
+              <span class="material-symbols-outlined">notifications</span>
+              <span class="topbar-badge">3</span>
+            </button>
+            <button class="topbar-btn sidebar-logout" title="Log Out" data-action="logout">
+              <span class="material-symbols-outlined" style="color:#ef4444">logout</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="dashboard-content" id="dashboard-content">
+          <div class="project-room" id="project-room-container">
+                       <!-- ROOM HEADER -->
+            <div class="workspace-topbar mb-8">
+              <a href="projects.html" class="label-caps muted font-bold text-xs no-underline hover:text-white transition-colors d-flex items-center gap-1 mb-3">
+                <span class="material-symbols-outlined text-sm">arrow_back</span> BACK TO EDITOR PROJECTS
+              </a>
+              <div class="d-flex justify-between items-end flex-wrap gap-4">
+                <div style="min-width:0;flex:1">
+                  <h1 class="workspace-greeting font-bold text-3xl md:text-4xl text-white tracking-tight" id="room-project-title">LUXURY VILLA ARCHITECTURAL WALKTHROUGH</h1>
+                </div>
+                <div class="d-flex items-center gap-3 flex-wrap">
+                  <span class="status-badge status-acid text-xs font-mono font-bold px-3 py-1.5 rounded-md bg-black/60 border border-zinc-800" id="room-project-status">STATUS: IN PRODUCTION</span>
+                  <div class="badge-timestamp acid-text font-mono text-xs font-bold px-4 py-1.5 rounded-md border border-lime-400/30 bg-black/60 animate-pulse" id="room-sla-countdown">⏱️ 47h : 59m : 55s SLA Remaining</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 1. LIVE WORKFLOW TRACKER (HORIZONTAL LINE UI WITH MARKED POINTS) -->
+            <div class="linear-stepper-wrapper mb-8">
+              <div class="d-flex justify-between items-center mb-4">
+                <div class="d-flex items-center gap-2">
+                  <span class="material-symbols-outlined acid-text text-sm">conversion_path</span>
+                  <span class="label-caps acid-text font-bold text-xs">LIVE WORKFLOW TRACKER</span>
+                </div>
+                <span class="technical-data muted text-xs font-mono">5 STAGE MANAGED PRODUCTION PIPELINE</span>
+              </div>
+              
+              <div class="stepper-steps-grid">
+                <div class="stepper-track-line"></div>
+                <div class="stepper-track-fill" id="stepper-line-progress-fill" style="width: 50%;"></div>
+
+                <!-- Step 01 -->
+                <div class="stepper-node">
+                  <div class="node-circle done">✓</div>
+                  <span class="node-title">01 BRIEF SUBMITTED</span>
+                  <span class="node-sub">Escrow Locked</span>
+                </div>
+
+                <!-- Step 02 -->
+                <div class="stepper-node">
+                  <div class="node-circle done">✓</div>
+                  <span class="node-title">02 OPS MATCHED</span>
+                  <span class="node-sub">Editor Assigned</span>
+                </div>
+
+                <!-- Step 03 -->
+                <div class="stepper-node">
+                  <div class="node-circle active">03</div>
+                  <span class="node-title acid-text">03 IN PRODUCTION</span>
+                  <span class="node-sub text-lime-300">Draft Cutting</span>
+                </div>
+
+                <!-- Step 04 -->
+                <div class="stepper-node">
+                  <div class="node-circle">04</div>
+                  <span class="node-title text-zinc-400">04 OPS QA PASSED</span>
+                  <span class="node-sub">Quality Checked</span>
+                </div>
+
+                <!-- Step 05 -->
+                <div class="stepper-node">
+                  <div class="node-circle">05</div>
+                  <span class="node-title text-zinc-400">05 MASTER UNLOCKED</span>
+                  <span class="node-sub">Payout Settled</span>
+                </div>
+              </div>
+            </div>      </div>
+
+            <!-- 2. PROJECT DETAILS & CLIENT BRIEF SPECIFICATIONS (NEAT SIDE-BY-SIDE GRID) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+              
+              <!-- Project Details Box -->
+              <div class="neo-glass-card p-5 border border-zinc-800 rounded-2xl">
+                <div class="d-flex items-center justify-between pb-3 mb-3 border-b border-zinc-800">
+                  <span class="label-caps muted font-bold text-xs d-flex items-center gap-2">
+                    <span class="material-symbols-outlined text-white text-base">folder</span>
+                    <span>CLIENT BRIEF SPECIFICATIONS</span>
+                  </span>
+                  <span class="text-xs font-mono font-bold text-purple-400 bg-purple-500/10 px-2.5 py-0.5 rounded border border-purple-500/30" id="room-aspect-badge">9:16 REELS</span>
+                </div>
+                <div class="space-y-2 text-xs">
+                  <div class="d-flex justify-between items-center py-1 border-b border-zinc-800/60">
+                    <span class="technical-data muted">Guaranteed Editor Payout</span>
+                    <strong class="technical-data acid-text font-mono font-bold text-sm" id="room-editor-payout">₹2,000 INR (Guaranteed)</strong>
+                  </div>
+                  <div class="d-flex justify-between items-center py-1 border-b border-zinc-800/60">
+                    <span class="technical-data muted">Turnaround SLA</span>
+                    <span class="technical-data text-white font-bold">24 Hours Express</span>
+                  </div>
+                  <div class="d-flex justify-between items-center py-1 border-b border-zinc-800/60">
+                    <span class="technical-data muted">Core Z Escrow Protection</span>
+                    <span class="technical-data text-emerald-400 font-bold">FUNDS SECURED ✓</span>
+                  </div>
+                  <div class="d-flex justify-between items-center pt-2">
+                    <span class="technical-data muted">Raw Assets Folder</span>
+                    <a id="room-footage-link" href="https://drive.google.com/drive/folders/sample" target="_blank" class="neo-btn-outline py-1 px-3 text-[11px] font-bold no-underline d-flex items-center gap-1" style="border-color:#cbf300;color:#cbf300;">
+                      <span>OPEN RAW ASSETS DRIVE</span> <span class="material-symbols-outlined text-xs">open_in_new</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Assigned Client Profile Box -->
+              <div class="neo-glass-card p-5 border border-zinc-800 rounded-2xl">
+                <div class="d-flex items-center justify-between pb-3 mb-3 border-b border-zinc-800">
+                  <span class="label-caps muted font-bold text-xs d-flex items-center gap-2">
+                    <span class="material-symbols-outlined text-white text-base">business</span>
+                    <span>CLIENT BRAND CREATIVE</span>
+                  </span>
+                  <span class="status-badge text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-purple-500/10 text-purple-300 border border-purple-500/30">CLIENT BRAND</span>
+                </div>
+                <div class="d-flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center font-mono font-bold text-purple-300 text-sm flex-shrink-0">
+                    BS
+                  </div>
+                  <div>
+                    <div class="technical-data font-bold text-white text-base">Brand Studio (Core Z Client)</div>
+                    <div class="text-xs text-zinc-400 mt-0.5">Verified Client Account · Payment Escrow Locked</div>
+                    <div class="technical-data muted text-[10px] mt-1">Identity Masked for Core Z Escrow Security</div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- 3. SUBMIT WATERMARKED DRAFT FOR OPS QA & WATERMARK CHECK -->
+            <div class="neo-glass-card p-6 mb-8 border border-amber-500/30 rounded-2xl bg-gradient-to-br from-amber-500/10 to-transparent">
+              <div class="d-flex justify-between items-center mb-4">
+                <h3 class="section-block-title font-bold text-white text-lg d-flex items-center gap-2 m-0">
+                  <span class="material-symbols-outlined text-amber-400">shield_lock</span>
+                  <span>SUBMIT WATERMARKED DRAFT</span>
+                </h3>
+                <span class="status-badge text-xs font-mono font-bold px-3 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40" id="editor-draft-status-badge">MANDATORY OPS QA</span>
+              </div>
+              <p class="technical-data muted text-sm mb-6 max-w-3xl">
+                Submit your watermarked draft preview link below. <strong>Ops Command must review &amp; verify the watermark</strong> before the draft reaches the client.
+              </p>
+              
+              <form id="editor-draft-submit-form" class="space-y-5">
+                <div>
+                  <label class="form-label-unified">WATERMARKED DRAFT PREVIEW LINK (GOOGLE DRIVE / FRAME.IO / VIMEO)</label>
+                  <div class="d-flex gap-2 items-center bg-black/60 border border-zinc-700/60 rounded-xl p-1 pl-4 focus-within:border-amber-400/50 transition-colors">
+                    <span class="material-symbols-outlined text-zinc-500">link</span>
+                    <input class="flex-1 bg-transparent border-none text-sm text-white placeholder-zinc-500 focus:outline-none py-2" id="editor-draft-link-input" type="url" placeholder="https://drive.google.com/file/d/watermarked_draft_v1..." required />
+                  </div>
+                </div>
+
+                <button type="submit" class="neo-btn-primary py-4 px-6 text-sm font-bold w-full uppercase flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-black border-none transition-colors">
+                  SUBMIT DRAFT TO OPS COMMAND FOR QA &amp; WATERMARK CHECK <span class="material-symbols-outlined text-lg">verified</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- 4. SUBMIT CLEAN 4K MASTER DRIVE LINK (FOR FINAL RELEASE) -->
+            <div class="neo-glass-card p-6 mb-8 border border-zinc-800 rounded-2xl bg-zinc-900/40 backdrop-blur-md">
+              <div class="d-flex justify-between items-center mb-4">
+                <h3 class="section-block-title font-bold text-white text-lg d-flex items-center gap-2 m-0">
+                  <span class="material-symbols-outlined acid-text">cloud_upload</span>
+                  <span>SUBMIT CLEAN 4K MASTER GOOGLE DRIVE LINK</span>
+                </h3>
+                <span class="status-badge status-acid text-xs font-mono font-bold px-3 py-1">UNLOCKED UPON CLIENT APPROVAL</span>
+              </div>
+              <p class="technical-data muted text-sm mb-6 max-w-3xl">
+                Submit your clean unwatermarked 4K master files and editor project files once the draft feedback is complete.
+              </p>
+              
+              <form id="editor-master-submit-form" class="space-y-5">
+                <div>
+                  <label class="form-label-unified">FINISHED MASTER PROJECT GOOGLE DRIVE FOLDER LINK</label>
+                  <div class="d-flex gap-2 items-center bg-black/60 border border-zinc-700/60 rounded-xl p-1 pl-4 focus-within:border-lime-400/50 transition-colors">
+                    <span class="material-symbols-outlined text-zinc-500">folder_zip</span>
+                    <input class="flex-1 bg-transparent border-none text-sm text-white placeholder-zinc-500 focus:outline-none py-2" id="editor-master-link-input" type="url" placeholder="https://drive.google.com/drive/folders/clean_4k_master..." required />
+                  </div>
+                </div>
+                <button type="submit" class="neo-btn-primary py-4 px-6 text-sm font-bold w-full uppercase flex items-center justify-center gap-2 border-none">
+                  SUBMIT MASTER DRIVE LINK TO OPS COMMAND <span class="material-symbols-outlined text-lg">send</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- 4. CLIENT & EDITOR PROJECT DISCUSSION CHAT SPACE (SLEEK UI) -->
+            <div class="neo-glass-card p-0 mb-6 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col" style="height: 500px;">
+              <div class="d-flex justify-between items-center p-5 border-b border-zinc-800 bg-zinc-900/30 backdrop-blur-md">
+                <h3 class="section-block-title font-bold text-white text-base d-flex items-center gap-2" style="margin:0;">
+                  <span class="material-symbols-outlined acid-text">forum</span>
+                  <span>PROJECT WORKSPACE CHAT</span>
+                </h3>
+                <div class="d-flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-lime-400 animate-pulse"></span>
+                  <span class="text-xs text-zinc-400 font-mono">LIVE SYNC</span>
+                </div>
+              </div>
+
+              <!-- Chat Message Scroll Feed (Alternating Bubbles) -->
+              <div class="flex-1 p-5 overflow-y-auto space-y-4" id="project-chat-feed" style="background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, rgba(24,24,27,0.4) 100%);">
+                <!-- Dynamically populated by ui.js -->
+              </div>
+
+              <!-- Sleek Chat Input Form -->
+              <div class="p-4 border-t border-zinc-800 bg-zinc-900/50">
+                <form id="project-chat-form" class="d-flex gap-2 items-center bg-black/60 border border-zinc-700/60 rounded-full p-1 pl-4 focus-within:border-lime-400/50 transition-colors">
+                  <input class="flex-1 bg-transparent border-none text-sm text-white placeholder-zinc-500 focus:outline-none" id="project-chat-input" type="text" placeholder="Type a message to the client..." required autocomplete="off" />
+                  <button type="submit" class="w-10 h-10 rounded-full bg-lime-400 text-black flex items-center justify-center hover:bg-lime-300 transition-colors flex-shrink-0" title="Send Message">
+                    <span class="material-symbols-outlined text-lg" style="margin-left: 2px;">send</span>
+                  </button>
+                </form>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- MOBILE BOTTOM NAVIGATION DOCK -->
+      <nav class="mobile-bottom-nav">
+        <a class="mobile-nav-item" href="dashboard.html"><span class="material-symbols-outlined">space_dashboard</span><span>Dashboard</span></a>
+        <a class="mobile-nav-item" href="marketplace.html"><span class="material-symbols-outlined">storefront</span><span>Marketplace</span></a>
+        <a class="mobile-nav-item active" href="projects.html"><span class="material-symbols-outlined">movie_edit</span><span>My Projects</span></a>
+        <a class="mobile-nav-item" href="earnings.html"><span class="material-symbols-outlined">payments</span><span>Earnings</span></a>
+        <a class="mobile-nav-item" href="profile.html"><span class="material-symbols-outlined">manage_accounts</span><span>Profile</span></a>
+      </nav>
+
+    </div>
+  </div>
+  <script type="module" src="../js/ui.js"></script>
+</body>
+</html>

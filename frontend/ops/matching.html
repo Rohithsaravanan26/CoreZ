@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CORE Z — Editor Bid Cluster Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .ops-folder-card {
+      background: rgba(20,20,26,0.85);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+      margin-bottom: 24px;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
+    }
+    .ops-folder-card:hover { border-color: rgba(250,204,21,0.3); }
+    .ops-folder-header {
+      padding: 20px 24px;
+      background: rgba(255,255,255,0.02);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      cursor: pointer;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: background 0.2s ease;
+    }
+    .ops-folder-header:hover { background: rgba(250,204,21,0.04); }
+    .ops-folder-body { padding: 20px 24px; display: flex; flex-direction: column; gap: 14px; }
+    .candidate-row-card {
+      background: rgba(12,12,16,0.7);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      transition: all 0.25s ease;
+    }
+    .candidate-row-card:hover { border-color: rgba(203,243,0,0.4); background: rgba(20,20,28,0.9); transform: translateX(4px); }
+    .candidate-row-card.top-bid { border-color: rgba(250,204,21,0.4); box-shadow: 0 0 20px rgba(250,204,21,0.1); }
+    .ops-btn-action {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 6px; padding: 10px 18px; border-radius: 12px; font-size: 11px;
+      font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase;
+      transition: all 0.2s ease; text-decoration: none; cursor: pointer; white-space: nowrap;
+    }
+    .ops-btn-outline { background: rgba(255,255,255,0.06); color: #fff; border: 1px solid rgba(255,255,255,0.15); }
+    .ops-btn-outline:hover { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.3); color: #fff; }
+    .ops-btn-primary { background: #cbf300; color: #000; border: 1px solid #cbf300; box-shadow: 0 0 16px rgba(203,243,0,0.35); }
+    .ops-btn-primary:hover { background: #d8ff1a; transform: scale(1.02); box-shadow: 0 0 24px rgba(203,243,0,0.5); }
+    .ops-zero-state { text-align:center; padding:80px 20px; color:#52525b; font-family:monospace; font-size:12px; }
+    @media (max-width:1024px) {
+      .candidate-row-card { flex-direction: column; align-items: flex-start; }
+      .candidate-row-card > div { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class="dashboard-shell">
+
+      <!-- OPS SIDEBAR -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <a class="sidebar-logo d-flex items-center gap-3 text-decoration-none" href="../index.html">
+            <img src="/logo.svg" alt="Core Z Logo" style="width:30px;height:30px;filter:drop-shadow(0 0 10px rgba(250,204,21,0.6));" />
+            <span class="logo-text font-bold text-lg text-white">CORE Z OPS</span>
+          </a>
+          <button class="sidebar-close" id="sidebar-close" aria-label="Close menu">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <nav class="sidebar-nav">
+          <a class="sidebar-link" href="dashboard.html"><span class="material-symbols-outlined">space_dashboard</span><span class="sidebar-link-label">Command Center</span></a>
+          <a class="sidebar-link active" href="matching.html"><span class="material-symbols-outlined">psychology</span><span class="sidebar-link-label">Bid Engine</span></a>
+          <a class="sidebar-link" href="qa-gate.html"><span class="material-symbols-outlined">verified</span><span class="sidebar-link-label">Draft QA Gate</span></a>
+          <a class="sidebar-link" href="payments.html"><span class="material-symbols-outlined">receipt_long</span><span class="sidebar-link-label">Payment Proof Ops</span></a>
+          <a class="sidebar-link" href="payouts.html"><span class="material-symbols-outlined">account_balance_wallet</span><span class="sidebar-link-label">Editor Payouts</span></a>
+          <a class="sidebar-link" href="moderation.html"><span class="material-symbols-outlined">security</span><span class="sidebar-link-label">Moderation Audit</span></a>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-user">
+            <div class="sidebar-avatar">
+              <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#facc15,#a3e635);display:flex;align-items:center;justify-content:center">
+                <span class="material-symbols-outlined" style="font-size:20px;color:#000">shield</span>
+              </div>
+            </div>
+            <div class="sidebar-user-info">
+              <span class="sidebar-user-name">OPS COMMAND</span>
+              <span class="sidebar-user-role">Platform Admin</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+      <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+      <!-- MAIN CONTENT -->
+      <div class="dashboard-main" id="dashboard-main">
+        <div class="dashboard-topbar">
+          <button class="topbar-menu-btn" id="topbar-menu-btn"><span class="material-symbols-outlined">menu</span></button>
+          <div class="topbar-logo-mobile d-flex items-center gap-2">
+            <img src="/logo.svg" alt="Core Z Logo" style="width:24px;height:24px;" />
+            <span class="logo-text font-bold text-sm text-white">CORE Z OPS</span>
+          </div>
+          <div class="topbar-actions">
+            <span class="status-badge text-xs font-mono font-bold px-3 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">🟢 ALGORITHM 2 ACTIVE</span>
+          </div>
+        </div>
+
+        <div class="dashboard-content" id="dashboard-content">
+          <div class="workspace">
+            <div class="workspace-topbar d-flex justify-between items-start flex-wrap gap-4 mb-6">
+              <div>
+                <a href="dashboard.html" class="label-caps muted font-bold text-xs no-underline d-inline-flex items-center gap-1">
+                  <span class="material-symbols-outlined text-sm">arrow_back</span> BACK TO OPS COMMAND
+                </a>
+                <h1 class="workspace-greeting font-bold text-3xl text-white mt-2">EDITOR BID CLUSTER ENGINE.</h1>
+                <p class="technical-data muted text-xs mt-1">Each project brief forms a folder containing candidate editor bids scored by Algorithm 2 (Rating 30%, SLA 30%, Trust Score 25%, Exp 15%)</p>
+              </div>
+            </div>
+
+            <!-- DYNAMIC BID CLUSTERS — populated by ui.js setupOpsConsole() -->
+            <div id="ops-bid-clusters-container">
+              <div class="ops-zero-state" id="ops-bid-zero">
+                <span class="material-symbols-outlined" style="font-size:48px;display:block;margin-bottom:16px;opacity:0.3;">psychology</span>
+                <div style="font-size:14px;font-weight:700;color:#3f3f46;margin-bottom:8px;">NO ACTIVE BID CLUSTERS</div>
+                <div style="color:#52525b;">Submitted project briefs with pending bids will appear here.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <script type="module" src="../js/ui.js"></script>
+</body>
+</html>

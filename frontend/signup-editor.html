@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CORE Z — Editor Onboarding</title>
+  <meta name="description" content="Join the Core Z editor network. Select your focus category and submit your top 3 showcase reels." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="onboarding-shell">
+      <div class="onboarding-sidebar neo-glass-card">
+        <a href="index.html" class="auth-logo d-flex items-center gap-3 mb-auto text-decoration-none">
+          <img src="assets/logo.svg" alt="Core Z Logo" style="width:34px;height:34px;filter:drop-shadow(0 0 10px rgba(192,132,252,0.5));" />
+          <span class="logo-text font-bold text-xl text-white">CORE Z</span>
+        </a>
+        <div class="onboarding-steps-list my-auto" id="editor-steps-indicator">
+          <div class="onboarding-step-item active" data-step-idx="1">
+            <div class="onboarding-step-dot" style="background:#c084fc;color:#000;">1</div>
+            <span class="onboarding-step-label">Account &amp; Software</span>
+          </div>
+          <div class="onboarding-step-item pending" data-step-idx="2">
+            <div class="onboarding-step-dot">2</div>
+            <span class="onboarding-step-label">Focused Field</span>
+          </div>
+          <div class="onboarding-step-item pending" data-step-idx="3">
+            <div class="onboarding-step-dot">3</div>
+            <span class="onboarding-step-label">Top 3 Showcase Edits</span>
+          </div>
+          <div class="onboarding-step-item pending" data-step-idx="4">
+            <div class="onboarding-step-dot">4</div>
+            <span class="onboarding-step-label">UPI &amp; Payout Setup</span>
+          </div>
+        </div>
+        <div class="onboarding-sidebar-footer">
+          <div class="onboarding-progress-bar"><div class="onboarding-progress-fill" id="editor-progress-fill" style="width:25%;background:#c084fc;"></div></div>
+          <span class="label-caps muted text-xs mt-2 d-block" id="editor-step-label">STEP 1 OF 4</span>
+        </div>
+      </div>
+      <div class="onboarding-main">
+        <div class="onboarding-content neo-glass-card p-8" style="max-width:680px;margin:0 auto;">
+          
+          <form id="editor-signup-flow" novalidate>
+            <!-- STEP 1: Account & Software Stack -->
+            <div class="editor-signup-step active" data-step="1">
+              <div class="onboarding-header mb-6">
+                <h2 class="onboarding-title font-bold text-2xl text-white">JOIN AS VERIFIED EDITOR</h2>
+                <p class="technical-data muted text-xs mt-1">Guaranteed INR payouts (Up to ₹2,000 / video) with 0 client scope creep.</p>
+              </div>
+              <div class="form-group mb-4">
+                <label class="form-label-unified">FULL NAME</label>
+                <input type="text" name="full_name" class="form-input-unified" placeholder="e.g. Alex Cut" required />
+              </div>
+              <div class="form-group mb-4">
+                <label class="form-label-unified">EMAIL ADDRESS</label>
+                <input type="email" name="email" class="form-input-unified" placeholder="alex@editor.com" required />
+              </div>
+              <div class="form-group mb-4">
+                <label class="form-label-unified">PASSWORD</label>
+                <input type="password" name="password" class="form-input-unified" placeholder="••••••••" required />
+              </div>
+              <div class="form-group mb-4">
+                <label class="form-label-unified">EDITOR LOGO / PROFILE IMAGE</label>
+                <div class="d-flex gap-2 items-center">
+                  <input type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp" id="editor-logo-file" class="hidden" />
+                  <label for="editor-logo-file" class="form-input-unified d-flex items-center gap-2 cursor-pointer text-purple-300" style="flex:1;">
+                    <span class="material-symbols-outlined">upload_file</span>
+                    <span id="editor-logo-name">Click to choose logo or profile image...</span>
+                  </label>
+                </div>
+              </div>
+              <div class="form-group mb-4">
+                <label class="form-label-unified">PRIMARY EDITING SOFTWARE STACK</label>
+                <select name="software_stack" class="form-select-unified">
+                  <option value="Premiere Pro">Adobe Premiere Pro</option>
+                  <option value="DaVinci Resolve">DaVinci Resolve (Color Grading)</option>
+                  <option value="After Effects">Adobe After Effects (VFX &amp; Motion)</option>
+                  <option value="Final Cut Pro">Final Cut Pro</option>
+                  <option value="CapCut Pro">CapCut Pro</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- STEP 2: Focused Field Category (Fixed 1 of 6) -->
+            <div class="editor-signup-step" data-step="2" style="display:none;">
+              <div class="onboarding-header mb-6">
+                <h2 class="onboarding-title font-bold text-2xl text-white">SELECT YOUR FOCUSED FIELD</h2>
+                <p class="technical-data muted text-xs mt-1">Choose your primary specialized editing field from our 6 core categories.</p>
+              </div>
+              <input type="hidden" name="focused_category" id="editor-focused-cat" value="events" />
+              <div class="tile-grid grid grid-cols-2 md:grid-cols-3 gap-4" id="editor-cat-tiles">
+                <div class="tile selected p-4 rounded-xl bg-zinc-900 border border-purple-500/80 cursor-pointer text-center hover:border-purple-400 transition-all" data-cat="events">
+                  <span class="text-3xl mb-2 block">🎉</span>
+                  <span class="tile-label text-sm font-bold text-white block">Event Edits</span>
+                  <span class="text-[10px] text-zinc-400">Concerts &amp; Festivals</span>
+                </div>
+                <div class="tile p-4 rounded-xl bg-zinc-900 border border-zinc-800 cursor-pointer text-center hover:border-purple-400 transition-all" data-cat="realestate">
+                  <span class="text-3xl mb-2 block">🏡</span>
+                  <span class="tile-label text-sm font-bold text-white block">Real Estate</span>
+                  <span class="text-[10px] text-zinc-400">Property &amp; Drone Tours</span>
+                </div>
+                <div class="tile p-4 rounded-xl bg-zinc-900 border border-zinc-800 cursor-pointer text-center hover:border-purple-400 transition-all" data-cat="captions">
+                  <span class="text-3xl mb-2 block">💬</span>
+                  <span class="tile-label text-sm font-bold text-white block">Caption Edits</span>
+                  <span class="text-[10px] text-zinc-400">Kinetic Captions &amp; Subtitles</span>
+                </div>
+                <div class="tile p-4 rounded-xl bg-zinc-900 border border-zinc-800 cursor-pointer text-center hover:border-purple-400 transition-all" data-cat="reels">
+                  <span class="text-3xl mb-2 block">⚡</span>
+                  <span class="tile-label text-sm font-bold text-white block">Trendy Reels</span>
+                  <span class="text-[10px] text-zinc-400">High-Retention Shorts</span>
+                </div>
+                <div class="tile p-4 rounded-xl bg-zinc-900 border border-zinc-800 cursor-pointer text-center hover:border-purple-400 transition-all" data-cat="wedding">
+                  <span class="text-3xl mb-2 block">💍</span>
+                  <span class="tile-label text-sm font-bold text-white block">College &amp; Wedding</span>
+                  <span class="text-[10px] text-zinc-400">Highlights &amp; Fests</span>
+                </div>
+                <div class="tile p-4 rounded-xl bg-zinc-900 border border-zinc-800 cursor-pointer text-center hover:border-purple-400 transition-all" data-cat="decor">
+                  <span class="text-3xl mb-2 block">🌸</span>
+                  <span class="tile-label text-sm font-bold text-white block">Event Decor</span>
+                  <span class="text-[10px] text-zinc-400">Venue Decor Reveals</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 3: Top 3 Showcase Reels Portfolio (Direct Cloudflare Upload with Category Select) -->
+            <div class="editor-signup-step" data-step="3" style="display:none;">
+              <div class="onboarding-header mb-6">
+                <h2 class="onboarding-title font-bold text-2xl text-white">SUBMIT YOUR TOP 3 SHOWCASE EDITS</h2>
+                <p class="technical-data muted text-xs mt-1">Upload video files directly to Cloudflare Stream and select the dedicated category for each reel.</p>
+              </div>
+              
+              <!-- Reel 1 -->
+              <div class="neo-glass-card p-4 mb-3 border border-zinc-800 rounded-xl space-y-3" id="signup-reel-card-1">
+                <div class="d-flex justify-between items-center">
+                  <span class="label-caps text-purple-400 font-bold text-xs">SHOWCASE REEL #1 (PRIMARY FEATURED)</span>
+                  <button type="button" class="text-xs text-rose-400 hover:text-rose-300 font-bold d-flex items-center gap-1 clear-reel-btn" data-reel="1">
+                    <span class="material-symbols-outlined text-xs">delete</span> CLEAR
+                  </button>
+                </div>
+                <div>
+                  <label class="form-label-unified">REEL TITLE</label>
+                  <input type="text" name="reel_1_title" id="signup-reel-1-title" class="form-input-unified" placeholder="e.g. Summer Music Festival After-Movie" />
+                </div>
+                <div>
+                  <label class="form-label-unified">DISCOVER CATEGORY</label>
+                  <select name="reel_1_cat" id="signup-reel-1-cat" class="form-select-unified">
+                    <option value="events" selected>🎉 Event Edits (Concerts &amp; After-movies)</option>
+                    <option value="realestate">🏡 Real Estate Edits (Property &amp; Drone Tours)</option>
+                    <option value="captions">💬 Caption Edits (Hormozi Kinetic Captions)</option>
+                    <option value="reels">⚡ Trendy Reels (High-Retention Shorts)</option>
+                    <option value="wedding">💍 College &amp; Wedding (Highlights &amp; Fests)</option>
+                    <option value="decor">🌸 Event Decor Edits (Venue Reveal)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label-unified">VIDEO FILE (MP4 / MOV)</label>
+                  <input type="file" accept="video/mp4,video/mov,video/webm" id="reel-file-1" class="hidden" />
+                  <label for="reel-file-1" class="form-input-unified d-flex items-center gap-2 cursor-pointer text-purple-300 hover:border-purple-400 transition-all" style="justify-content:center;background:rgba(192,132,252,0.08)!important;border:1px dashed #c084fc!important;">
+                    <span class="material-symbols-outlined text-purple-400">upload_file</span>
+                    <span id="reel-file-1-label">UPLOAD FILE DIRECT TO CLOUDFLARE</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Reel 2 -->
+              <div class="neo-glass-card p-4 mb-3 border border-zinc-800 rounded-xl space-y-3" id="signup-reel-card-2">
+                <div class="d-flex justify-between items-center">
+                  <span class="label-caps text-purple-400 font-bold text-xs">SHOWCASE REEL #2</span>
+                  <button type="button" class="text-xs text-rose-400 hover:text-rose-300 font-bold d-flex items-center gap-1 clear-reel-btn" data-reel="2">
+                    <span class="material-symbols-outlined text-xs">delete</span> CLEAR
+                  </button>
+                </div>
+                <div>
+                  <label class="form-label-unified">REEL TITLE</label>
+                  <input type="text" name="reel_2_title" id="signup-reel-2-title" class="form-input-unified" placeholder="e.g. Modern Penthouse Drone Tour" />
+                </div>
+                <div>
+                  <label class="form-label-unified">DISCOVER CATEGORY</label>
+                  <select name="reel_2_cat" id="signup-reel-2-cat" class="form-select-unified">
+                    <option value="events">🎉 Event Edits (Concerts &amp; After-movies)</option>
+                    <option value="realestate" selected>🏡 Real Estate Edits (Property &amp; Drone Tours)</option>
+                    <option value="captions">💬 Caption Edits (Hormozi Kinetic Captions)</option>
+                    <option value="reels">⚡ Trendy Reels (High-Retention Shorts)</option>
+                    <option value="wedding">💍 College &amp; Wedding (Highlights &amp; Fests)</option>
+                    <option value="decor">🌸 Event Decor Edits (Venue Reveal)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label-unified">VIDEO FILE (MP4 / MOV)</label>
+                  <input type="file" accept="video/mp4,video/mov,video/webm" id="reel-file-2" class="hidden" />
+                  <label for="reel-file-2" class="form-input-unified d-flex items-center gap-2 cursor-pointer text-purple-300 hover:border-purple-400 transition-all" style="justify-content:center;background:rgba(192,132,252,0.08)!important;border:1px dashed #c084fc!important;">
+                    <span class="material-symbols-outlined text-purple-400">upload_file</span>
+                    <span id="reel-file-2-label">UPLOAD FILE DIRECT TO CLOUDFLARE</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Reel 3 -->
+              <div class="neo-glass-card p-4 mb-3 border border-zinc-800 rounded-xl space-y-3" id="signup-reel-card-3">
+                <div class="d-flex justify-between items-center">
+                  <span class="label-caps text-purple-400 font-bold text-xs">SHOWCASE REEL #3</span>
+                  <button type="button" class="text-xs text-rose-400 hover:text-rose-300 font-bold d-flex items-center gap-1 clear-reel-btn" data-reel="3">
+                    <span class="material-symbols-outlined text-xs">delete</span> CLEAR
+                  </button>
+                </div>
+                <div>
+                  <label class="form-label-unified">REEL TITLE</label>
+                  <input type="text" name="reel_3_title" id="signup-reel-3-title" class="form-input-unified" placeholder="e.g. Hormozi Kinetic Caption Reel" />
+                </div>
+                <div>
+                  <label class="form-label-unified">DISCOVER CATEGORY</label>
+                  <select name="reel_3_cat" id="signup-reel-3-cat" class="form-select-unified">
+                    <option value="events">🎉 Event Edits (Concerts &amp; After-movies)</option>
+                    <option value="realestate">🏡 Real Estate Edits (Property &amp; Drone Tours)</option>
+                    <option value="captions" selected>💬 Caption Edits (Hormozi Kinetic Captions)</option>
+                    <option value="reels">⚡ Trendy Reels (High-Retention Shorts)</option>
+                    <option value="wedding">💍 College &amp; Wedding (Highlights &amp; Fests)</option>
+                    <option value="decor">🌸 Event Decor Edits (Venue Reveal)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label-unified">VIDEO FILE (MP4 / MOV)</label>
+                  <input type="file" accept="video/mp4,video/mov,video/webm" id="reel-file-3" class="hidden" />
+                  <label for="reel-file-3" class="form-input-unified d-flex items-center gap-2 cursor-pointer text-purple-300 hover:border-purple-400 transition-all" style="justify-content:center;background:rgba(192,132,252,0.08)!important;border:1px dashed #c084fc!important;">
+                    <span class="material-symbols-outlined text-purple-400">upload_file</span>
+                    <span id="reel-file-3-label">UPLOAD FILE DIRECT TO CLOUDFLARE</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 4: Payout UPI Setup -->
+            <div class="editor-signup-step" data-step="4" style="display:none;">
+              <div class="onboarding-header mb-6">
+                <h2 class="onboarding-title font-bold text-2xl text-white">PAYOUT SETUP</h2>
+                <p class="technical-data muted text-xs mt-1">Used for 1-click automated payouts upon client project approval.</p>
+              </div>
+              <div class="form-group mb-4">
+                <label class="form-label-unified">COUNTRY &amp; PAYOUT CURRENCY PREFERENCE</label>
+                <select name="payout_currency" class="form-select-unified">
+                  <option value="INR">🇮🇳 India (INR ₹ - Instant UPI / Bank Transfer)</option>
+                  <option value="USD">🇺🇸 United States (USD $ - PayPal / Stripe)</option>
+                  <option value="EUR">🇪🇺 Europe (EUR € - Wise / SEPA)</option>
+                  <option value="GBP">🇬🇧 United Kingdom (GBP £ - Wise / BACS)</option>
+                  <option value="AUD">🇦🇺 Australia (AUD $ - Wise / Bank)</option>
+                  <option value="CAD">🇨🇦 Canada (CAD $ - Wise / Interac)</option>
+                </select>
+              </div>
+              <div class="form-group mb-4">
+                <label class="form-label-unified">PRIMARY UPI ID / VPA OR PAYOUT HANDLE</label>
+                <input type="text" name="upi_id" class="form-input-unified" placeholder="editorname@okicici or paypal.me/editor" required />
+              </div>
+            </div>
+
+            <div class="onboarding-footer d-flex justify-between items-center mt-8 pt-4 border-t border-zinc-800">
+              <button type="button" class="neo-btn-outline" id="editor-prev-btn" style="max-width:140px;padding:12px;border-color:#c084fc;color:#c084fc;display:none;">← BACK</button>
+              <button type="button" class="neo-btn-primary" id="editor-next-btn" style="max-width:240px;padding:12px;background:#c084fc;color:#000;margin-left:auto;">NEXT STEP <span class="material-symbols-outlined">arrow_forward</span></button>
+              <button type="submit" class="neo-btn-primary" id="editor-submit-btn" style="max-width:260px;padding:12px;background:#c084fc;color:#000;display:none;margin-left:auto;">JOIN EDITOR NETWORK <span class="material-symbols-outlined">rocket_launch</span></button>
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/js/ui.js"></script>
+</body>
+</html>
